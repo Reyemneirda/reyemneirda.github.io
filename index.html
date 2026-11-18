@@ -12,26 +12,22 @@
       } catch {}
     </script>
 
-    <title>Adrien Meyer — Senior Full-Stack Engineer · AI products</title>
+    <title>Adrien Meyer — Senior Full-Stack Engineer</title>
     <meta
       name="description"
-      content="Adrien Meyer, senior full-stack engineer (TypeScript, Next.js, NestJS, Ruby on Rails). I design and ship AI-powered SaaS: AI voice agents (Maregie.ai) and video-to-commerce (VisiShop)."
+      content="Adrien Meyer, senior full-stack engineer (TypeScript, Next.js, NestJS, Ruby on Rails). I build AI products: voice agents that answer the phone (Maregie.ai) and a platform that turns videos into shopping carts (VisiShop)."
     />
     <link rel="canonical" href="https://adrienmeyer.com/" />
     <meta name="author" content="Adrien Meyer" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090c12" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161512" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-    <!-- Social cards -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://adrienmeyer.com/" />
     <meta property="og:title" content="Adrien Meyer — Senior Full-Stack Engineer" />
-    <meta
-      property="og:description"
-      content="I design and ship AI-powered SaaS end to end: AI voice agents, video-to-commerce pipelines, real-time platforms."
-    />
+    <meta property="og:description" content="I build software that answers the phone and fills shopping carts." />
     <meta property="og:image" content="https://adrienmeyer.com/assets/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -64,427 +60,297 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     />
     <link rel="stylesheet" href="assets/site.css" />
     <script src="assets/site.js" defer></script>
   </head>
 
   <body>
-    <!-- Icon sprite (paths from Lucide, ISC license) -->
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
-      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></symbol>
-      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></symbol>
-      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z" /><path d="M20 3v4M22 5h-4M4 17v2M5 18H3" /></symbol>
-      <symbol id="i-layout" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18M9 21V9" /></symbol>
-      <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" /><rect width="20" height="8" x="2" y="14" rx="2" /><path d="M6 6h.01M6 18h.01" /></symbol>
-      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
-      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
-      <symbol id="i-mobile" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></symbol>
-    </svg>
-
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Adrien Meyer">
-          <span class="brand-mark" aria-hidden="true">AM</span>
-          <span class="brand-name" data-i18n="name">Adrien Meyer</span>
-        </a>
-
-        <nav class="nav-links" aria-label="Primary" data-i18n-attr="aria-label:navLabel">
-          <a href="#work" data-i18n="navWork">Work</a>
-          <a href="#experience" data-i18n="navExperience">Experience</a>
-          <a href="#skills" data-i18n="navSkills">Skills</a>
-          <a href="#contact" data-i18n="navContact">Contact</a>
-        </nav>
-
-        <div class="header-actions">
+    <!-- ============ Masthead ============ -->
+    <header class="masthead container">
+      <div class="strip mono">
+        <p class="strip-left"><span data-i18n="stripRole">Senior full-stack engineer</span> — <span data-i18n="stripPlace">Israel, remote</span></p>
+        <div class="strip-right">
           <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
             <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
             <button type="button" data-lang="he" lang="he" aria-pressed="false">עב</button>
           </div>
-
-          <button type="button" class="icon-btn theme-toggle" id="theme-toggle">
-            <span class="is-light">
-              <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>
-              <span class="sr-only" data-i18n="toDark">Switch to dark theme</span>
-            </span>
-            <span class="is-dark">
-              <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
-              <span class="sr-only" data-i18n="toLight">Switch to light theme</span>
-            </span>
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="is-light" data-i18n="toDark">Night mode</span>
+            <span class="is-dark" data-i18n="toLight">Day mode</span>
           </button>
-
-          <a class="btn btn-primary btn-sm" href="cv.pdf" download="Adrien-Meyer-CV.pdf" aria-label="Download my resume (PDF)" data-i18n-attr="aria-label:cvSr">
-            <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-            <span class="cv-label" data-i18n="cv">Resume</span>
-          </a>
         </div>
       </div>
+
+      <p class="nameplate"><a href="#top" data-i18n="name">Adrien Meyer</a></p>
+
+      <nav class="nav mono" aria-label="Primary" data-i18n-attr="aria-label:navLabel">
+        <ul role="list">
+          <li><a href="#work"><span class="n">01</span> <span data-i18n="navWork">Work</span></a></li>
+          <li><a href="#experience"><span class="n">02</span> <span data-i18n="navExperience">Experience</span></a></li>
+          <li><a href="#toolbox"><span class="n">03</span> <span data-i18n="navToolbox">Toolbox</span></a></li>
+          <li><a href="#contact"><span class="n">04</span> <span data-i18n="navContact">Contact</span></a></li>
+        </ul>
+        <a class="nav-cv" href="cv.pdf" download="Adrien-Meyer-CV.pdf"><span data-i18n="cv">Resume (PDF)</span> ↓</a>
+      </nav>
     </header>
 
     <main id="main">
-      <!-- ============ Hero ============ -->
-      <section class="hero" id="top">
-        <div class="container hero-grid">
-          <div>
-            <p class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="badge">Open to freelance missions &amp; full-time roles</span></p>
-            <p class="eyebrow"><span data-i18n="eyebrowName">Adrien Meyer</span> — <span data-i18n="eyebrowRole">Senior Full-Stack Engineer</span></p>
-            <h1>
-              <span data-i18n="h1a">I design and ship</span>
-              <span class="hl" data-i18n="h1b">AI-powered SaaS</span><span data-i18n="h1c">, end to end.</span>
-            </h1>
-            <p class="lead" data-i18n="lead">
-              From real-time AI voice agents to video-to-commerce pipelines: architecture, back-end, front-end and
-              production. 9+ years with TypeScript, React/Next.js, NestJS and Ruby on Rails.
+      <!-- ============ Lede ============ -->
+      <section class="lede container" id="top">
+        <div class="lede-main">
+          <h1 data-i18n-html="h1">I build software that <em>answers the phone</em> and <em>fills shopping carts</em>.</h1>
+          <p class="lede-text" data-i18n="lede">
+            Senior full-stack engineer, nine years of shipping products. Right now I'm building AI voice agents at JD
+            Solutions and VisiShop, a video-commerce platform, from the database to the last pixel.
+          </p>
+        </div>
+
+        <aside class="brief" aria-labelledby="brief-title">
+          <h2 class="label" id="brief-title" data-i18n="briefTitle">In brief</h2>
+          <dl>
+            <div><dt data-i18n="bStatus">Status</dt><dd><span class="dot" aria-hidden="true"></span><span data-i18n="bStatusV">Open to missions &amp; full-time roles</span></dd></div>
+            <div><dt data-i18n="bBased">Based in</dt><dd data-i18n="bBasedV">Israel · remote, Europe &amp; Israel time zones</dd></div>
+            <div><dt data-i18n="bLangs">Languages</dt><dd data-i18n="bLangsV">French, English, Hebrew</dd></div>
+            <div><dt>Stack</dt><dd>TypeScript, NestJS, Next.js, PostgreSQL, OpenAI</dd></div>
+          </dl>
+          <p class="brief-links mono">
+            <a href="mailto:adrien.t.meyer@gmail.com" data-i18n="bWrite">Write to me</a>
+            <a href="https://www.linkedin.com/in/adrien-meyer-developer" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/Reyemneirda" target="_blank" rel="noopener">GitHub ↗</a>
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============ 01 Work ============ -->
+      <section class="section container" id="work" aria-labelledby="work-title">
+        <header class="section-head">
+          <span class="section-num mono">01</span>
+          <h2 id="work-title" data-i18n="workTitle">Selected work</h2>
+          <p class="section-note" data-i18n="workNote">Two products in production, which I architect and build day to day.</p>
+        </header>
+
+        <!-- VisiShop -->
+        <article class="case" aria-labelledby="c-visishop">
+          <header class="case-head">
+            <span class="case-num" aria-hidden="true">i.</span>
+            <h3 id="c-visishop">VisiShop</h3>
+            <p class="case-meta mono">
+              <span><span>2025</span> — <span data-i18n="today">today</span></span>
+              <span data-i18n="visiRole">Lead developer</span>
+              <a href="https://visishop.ai" target="_blank" rel="noopener">visishop.ai ↗</a>
             </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#work">
-                <span data-i18n="ctaWork">See my work</span>
-                <svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg>
-              </a>
-              <a class="btn" href="#contact">
-                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
-                <span data-i18n="ctaContact">Get in touch</span>
-              </a>
-            </div>
-            <dl class="stats">
-              <div><dt data-i18n="statYears">years of experience</dt><dd><span dir="ltr">9+</span></dd></div>
-              <div><dt data-i18n="statProducts">AI SaaS products in production</dt><dd>2</dd></div>
-              <div><dt data-i18n="statLangs">working languages: FR · EN · HE</dt><dd>3</dd></div>
-            </dl>
-          </div>
+          </header>
+          <p class="standfirst" data-i18n="visiStand">From creators' videos to shoppable carts.</p>
 
-          <figure class="terminal reveal" dir="ltr" lang="en" aria-label="Summary in a terminal" data-i18n-attr="aria-label:termLabel">
-            <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>~/adrien</b></div>
-            <div class="terminal-body">
-              <p><span class="p">$</span> whoami</p>
-              <p>adrien meyer <span class="c">— senior full-stack engineer</span></p>
-              <p>&nbsp;</p>
-              <p><span class="p">$</span> now <span class="k">--building</span></p>
-              <p><span class="g">▸</span> <a href="https://visishop.ai" target="_blank" rel="noopener">visishop.ai</a>   <span class="c">videos → shoppable carts</span></p>
-              <p><span class="g">▸</span> <a href="https://maregie.ai" target="_blank" rel="noopener">maregie.ai</a>    <span class="c">AI phone agents, 24/7</span></p>
-              <p>&nbsp;</p>
-              <p><span class="p">$</span> stack <span class="k">--top</span></p>
-              <p><span class="s">TypeScript</span> · <span class="s">NestJS</span> · <span class="s">Next.js</span></p>
-              <p><span class="s">PostgreSQL</span> · <span class="s">Redis</span> · <span class="s">OpenAI</span></p>
-              <p>&nbsp;</p>
-              <p><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></p>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <!-- ============ Work ============ -->
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="kicker" data-i18n="workKicker">Featured work</span>
-              <h2 class="section-title" id="work-title" data-i18n="workTitle">What I'm building now</h2>
-              <p class="section-sub" data-i18n="workSub">Two AI products live in production, which I architect and develop day to day.</p>
-            </div>
-            <a class="text-link" href="https://github.com/Reyemneirda" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-              <span data-i18n="viewGithub">View GitHub</span>
-            </a>
-          </div>
-
-          <div class="featured">
-            <!-- VisiShop -->
-            <article class="feature feature--warm reveal" aria-labelledby="p-visishop">
-              <div>
-                <p class="feature-meta">
-                  <span class="chip-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="live">Live</span></span>
-                  <span><span data-i18n="visiDate">2025 — today</span> · <span data-i18n="visiRole">Lead developer</span></span>
-                </p>
-                <h3 id="p-visishop">VisiShop</h3>
-                <p class="feature-tagline" data-i18n="visiTagline">Turns creator videos into shoppable carts.</p>
-                <p class="feature-desc" data-i18n="visiDesc">
-                  An influencer pastes a video; VisiShop transcribes it, detects every product mentioned or shown,
-                  matches each one against affiliate catalogs and publishes a cart that earns commissions.
-                </p>
-                <ol class="flow" role="list" aria-label="Pipeline" data-i18n-attr="aria-label:pipeline">
-                  <li><span data-i18n="vf1">Video</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span data-i18n="vf2">Transcription</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span data-i18n="vf3">AI detection</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span>SmartMatch</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span data-i18n="vf5">Shoppable cart</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                </ol>
-                <div class="feature-actions">
-                  <a class="btn btn-primary btn-sm" href="https://visishop.ai" target="_blank" rel="noopener">
-                    <span data-i18n="visit">Visit site</span>
-                    <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
-                  </a>
-                  <a class="btn btn-sm" href="https://visishop.ai/v1/docs" target="_blank" rel="noopener">
-                    <span data-i18n="apiDocs">API docs</span>
-                  </a>
-                </div>
-              </div>
-              <div>
-                <ul class="highlights" role="list">
-                  <li data-i18n="vh1">SmartMatch pipeline: pgvector embedding search, keyword cascade and GPT re-ranking across 200,000+ catalog products.</li>
-                  <li data-i18n="vh2">Asynchronous video pipeline on BullMQ queues: ingestion, Deepgram transcription, OpenAI product extraction and per-analysis cost tracking.</li>
-                  <li data-i18n="vh3">Public developer API with a typed TypeScript SDK and OpenAPI docs, plus Stripe billing.</li>
-                </ul>
-                <ul class="tags" role="list" aria-label="Stack">
-                  <li>NestJS</li><li>Prisma</li><li>PostgreSQL + pgvector</li><li>Redis</li><li>BullMQ</li>
-                  <li>OpenAI</li><li>Deepgram</li><li>React</li><li>Vite</li><li>Turborepo</li><li>Bun</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Maregie -->
-            <article class="feature feature--violet reveal" aria-labelledby="p-maregie">
-              <div>
-                <p class="feature-meta">
-                  <span class="chip-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="live">Live</span></span>
-                  <span><span data-i18n="mrgDate">2025 — today</span> · JD Solutions</span>
-                </p>
-                <h3 id="p-maregie">Maregie.ai</h3>
-                <p class="feature-tagline" data-i18n="mrgTagline">AI phone agents that call, qualify leads and book meetings, 24/7.</p>
-                <p class="feature-desc" data-i18n="mrgDesc">
-                  A multi-tenant CRM where companies configure AI voice agents for inbound and outbound campaigns,
-                  follow every call live, and get transcripts, leads and appointments pushed straight into their pipeline.
-                </p>
-                <ol class="flow" role="list" aria-label="Pipeline" data-i18n-attr="aria-label:pipeline">
-                  <li><span data-i18n="mf1">Phone call</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span data-i18n="mf2">Speech-to-text</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span>LLM</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span data-i18n="mf4">Synthetic voice</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                  <li><span data-i18n="mf5">Lead &amp; meeting in CRM</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
-                </ol>
-                <div class="feature-actions">
-                  <a class="btn btn-primary btn-sm" href="https://maregie.ai" target="_blank" rel="noopener">
-                    <span data-i18n="visit">Visit site</span>
-                    <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
-                  </a>
-                </div>
-              </div>
-              <div>
-                <ul class="highlights" role="list">
-                  <li data-i18n="mh1">Architected the Next.js + NestJS monorepo from scratch: campaigns, contacts, calendars, teams, credits, Stripe &amp; PayPal subscriptions.</li>
-                  <li data-i18n="mh2">Real-time calling engine on Asterisk (ARI) and SIP/Telnyx: streaming speech-to-text (Deepgram, Google), OpenAI dialogue, ElevenLabs voices and hand-off to a human.</li>
-                  <li data-i18n="mh3">HubSpot app, public API and embeddable widget; live call dashboards over Socket.io; GitLab + Docker CI/CD.</li>
-                </ul>
-                <ul class="tags" role="list" aria-label="Stack">
-                  <li>Next.js</li><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Asterisk</li><li>SIP</li>
-                  <li>WebRTC</li><li>OpenAI</li><li>Deepgram</li><li>ElevenLabs</li><li>Socket.io</li><li>Stripe</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <h3 class="subhead" data-i18n="moreTitle">More projects</h3>
-          <div class="cards">
-            <article class="card reveal">
-              <div class="card-top">
-                <h4>SuperParallax</h4>
-                <span class="pill" data-i18n="oss">Open source</span>
-              </div>
-              <p data-i18n="spDesc">Lightweight JavaScript library for multi-layer parallax effects that react to scroll and mouse, inspired by classic 2D video games.</p>
-              <ul class="tags" role="list"><li>JavaScript</li><li>Three.js</li><li>MIT</li></ul>
-              <div class="card-actions">
-                <a class="btn btn-sm" href="https://github.com/Reyemneirda/super-parallax" target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
-                </a>
-                <a class="btn btn-sm" href="https://adrienmeyer.com/super-parallax/demo.html" target="_blank" rel="noopener" data-i18n="demo2d">2D demo</a>
-                <a class="btn btn-sm" href="https://adrienmeyer.com/super-parallax/demo-3d.html" target="_blank" rel="noopener" data-i18n="demo3d">3D demo</a>
-              </div>
-            </article>
-
-            <article class="card reveal">
-              <div class="card-top"><h4 data-i18n="abTitle">Au Bureau — storefront</h4></div>
-              <p data-i18n="abDesc">Headless Shopify storefront in Next.js for a restaurant chain, tuned for speed, structured data and SEO.</p>
-              <ul class="tags" role="list"><li>Next.js</li><li>Shopify</li><li>Tailwind</li><li>Vercel</li></ul>
-              <div class="card-actions">
-                <a class="btn btn-sm" href="https://aubureau-demo.vercel.app/" target="_blank" rel="noopener">
-                  <span data-i18n="demo">Demo</span>
-                  <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
-                </a>
-              </div>
-            </article>
-
-            <article class="card reveal">
-              <div class="card-top"><h4 data-i18n="phTitle">Pharmacie Régionale</h4></div>
-              <p data-i18n="phDesc">Business website for a pharmacy, optimised for local SEO, with a secure contact form and on-call pharmacy finder.</p>
-              <ul class="tags" role="list"><li>React</li><li>Vite</li><li>Tailwind</li></ul>
-              <div class="card-actions">
-                <a class="btn btn-sm" href="https://www.pharmacieregionale.fr/" target="_blank" rel="noopener">
-                  <span data-i18n="visit">Visit site</span>
-                  <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ Experience ============ -->
-      <section class="section section-alt" id="experience" aria-labelledby="exp-title">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="kicker" data-i18n="expKicker">Experience</span>
-              <h2 class="section-title" id="exp-title" data-i18n="expTitle">Nine years of shipping products</h2>
-            </div>
-          </div>
-
-          <ol class="timeline" role="list">
-            <li class="job is-current reveal">
-              <span class="job-date"><span>2025</span> — <span data-i18n="today">today</span></span>
-              <div>
-                <h3>JD Solutions</h3>
-                <p class="role" data-i18n="roleSenior">Senior Full-Stack Developer</p>
-                <p data-i18n="jd">Built Maregie.ai end to end: a Next.js/NestJS monorepo, AI voice agents on a real-time telephony stack, and GitLab + Docker CI/CD to multiple environments.</p>
-              </div>
-            </li>
-            <li class="job reveal">
-              <span class="job-date">2022 — 2024</span>
-              <div>
-                <h3>Mozzaik365</h3>
-                <p class="role" data-i18n="roleSenior">Senior Full-Stack Developer</p>
-                <p data-i18n="mz">Built 10+ SharePoint web parts (React, TypeScript, Node.js, C#) and an internal generative-AI content tool; made Azure deployments 30% faster and halved support resolution time.</p>
-              </div>
-            </li>
-            <li class="job reveal">
-              <span class="job-date">2020 — 2022</span>
-              <div>
-                <h3>Blastram</h3>
-                <p class="role" data-i18n="roleSenior">Senior Full-Stack Developer</p>
-                <p data-i18n="bl">Automated billing and payments (+30% conversion) and built real-time interaction features for live streams (+45% engagement).</p>
-              </div>
-            </li>
-            <li class="job reveal">
-              <span class="job-date">2019 — 2020</span>
-              <div>
-                <h3>IronClic</h3>
-                <p class="role" data-i18n="roleCto">Developer, then CTO</p>
-                <p data-i18n="ic">Promoted to CTO within six months; led the team's move to agile and built a drag-and-drop microsite editor.</p>
-              </div>
-            </li>
-            <li class="job reveal">
-              <span class="job-date">2017 — 2019</span>
-              <div>
-                <h3 data-i18n="freelance">Freelance</h3>
-                <p class="role" data-i18n="roleFreelance">Full-stack &amp; iOS developer</p>
-                <p data-i18n="fl">E-commerce for a flower chain (Rails + React, Tranzila payments), a geolocated deals aggregator, and an ARKit augmented-reality iOS app.</p>
-              </div>
-            </li>
-          </ol>
-
-          <ul class="education" role="list">
-            <li><strong>Developers Institute, Tel Aviv</strong><span data-i18n="eduDI">Full-stack web development &amp; cloud (AWS, Azure) · 2017</span></li>
-            <li><strong data-i18n="eduRUName">Reichmann University</strong><span data-i18n="eduRU">BBA, Finance track · 2009 — 2012</span></li>
-            <li><strong data-i18n="eduIAFName">Israeli Air Force</strong><span data-i18n="eduIAF">Data &amp; financial analyst · 2014 — 2017</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ============ Skills ============ -->
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="kicker" data-i18n="skillsKicker">Skills</span>
-              <h2 class="section-title" id="skills-title" data-i18n="skillsTitle">My toolbox</h2>
-            </div>
-          </div>
-
-          <div class="skills">
-            <div class="skill-group skill-group--ai reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg><span data-i18n="skAI">AI &amp; LLM</span></h3>
-              <ul class="tags" role="list">
-                <li>OpenAI API</li><li data-i18n="skVoice">Voice agents</li><li>Embeddings</li><li>pgvector</li>
-                <li>Re-ranking</li><li>Deepgram</li><li>ElevenLabs</li><li>Prompt engineering</li>
+          <div class="case-body">
+            <div class="case-text">
+              <h4 class="label" data-i18n="context">Context</h4>
+              <p class="dropcap" data-i18n="visiContext">
+                Creators show dozens of products in their videos, and their audience has no simple way to buy them.
+                VisiShop turns each video into an affiliate shopping cart: the creator pastes a link, the platform does
+                the rest, and the creator earns a commission on every sale.
+              </p>
+              <h4 class="label" data-i18n="built">What I built</h4>
+              <ul class="built" role="list">
+                <li data-i18n="vh1">A matching engine, SmartMatch: pgvector embedding search, a keyword cascade and GPT re-ranking across more than 200,000 catalog products.</li>
+                <li data-i18n="vh2">An asynchronous video pipeline on BullMQ queues: ingestion, Deepgram transcription, product extraction with OpenAI, and cost tracking for every analysis.</li>
+                <li data-i18n="vh3">A public developer API with a typed TypeScript SDK and OpenAPI docs, plus Stripe billing.</li>
               </ul>
+              <p class="stack"><span class="label">Stack</span> NestJS, Prisma, PostgreSQL &amp; pgvector, Redis, BullMQ, OpenAI, Deepgram, React, Vite, Turborepo, Bun.</p>
             </div>
-            <div class="skill-group reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-layout" /></svg><span>Front-end</span></h3>
-              <ul class="tags" role="list">
-                <li>React</li><li>Next.js</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Zustand</li>
-                <li data-i18n="skA11y">Accessibility</li><li>SEO</li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-server" /></svg><span>Back-end</span></h3>
-              <ul class="tags" role="list">
-                <li>NestJS</li><li>Node.js</li><li>Ruby on Rails</li><li>C#</li><li>REST / OpenAPI</li>
-                <li>WebSockets</li><li>BullMQ</li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-db" /></svg><span data-i18n="skData">Data</span></h3>
-              <ul class="tags" role="list">
-                <li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>MongoDB</li><li>MySQL</li><li>SQLite</li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg><span data-i18n="skTel">Telephony &amp; real-time</span></h3>
-              <ul class="tags" role="list">
-                <li>Asterisk / ARI</li><li>SIP</li><li>Telnyx</li><li>WebRTC</li><li>Socket.io</li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-cloud" /></svg><span>Cloud &amp; DevOps</span></h3>
-              <ul class="tags" role="list">
-                <li>Docker</li><li>GitLab CI</li><li>GitHub Actions</li><li>PM2</li><li>AWS</li><li>Azure</li>
-                <li>Firebase</li><li>Vercel</li><li>Cloudflare</li>
-              </ul>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg class="icon" aria-hidden="true"><use href="#i-mobile" /></svg><span>Mobile</span></h3>
-              <ul class="tags" role="list">
-                <li>Swift / iOS</li><li>ARKit</li><li>Capacitor</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ============ Contact ============ -->
-      <section class="section" id="contact" aria-labelledby="contact-title" style="padding-block-start: 0">
-        <div class="container">
-          <div class="contact reveal">
-            <span class="kicker" data-i18n="contactKicker">Contact</span>
-            <h2 class="section-title" id="contact-title" data-i18n="contactTitle">Let's build something.</h2>
-            <p class="section-sub" data-i18n="contactSub">
-              Freelance mission, full-time role or just an idea to explore: send me a few lines about your project and
-              I'll get back to you quickly.
+            <figure class="fig">
+              <ol class="steps" role="list">
+                <li><span class="step-n mono">1</span><span class="step-name" data-i18n="vs1">Video</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono" data-i18n="vs1t">download, Cloudinary</span></li>
+                <li><span class="step-n mono">2</span><span class="step-name" data-i18n="vs2">Transcription</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">Deepgram</span></li>
+                <li><span class="step-n mono">3</span><span class="step-name" data-i18n="vs3">Product detection</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">OpenAI</span></li>
+                <li><span class="step-n mono">4</span><span class="step-name">SmartMatch</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">pgvector + GPT</span></li>
+                <li><span class="step-n mono">5</span><span class="step-name" data-i18n="vs5">Shoppable cart</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono" data-i18n="vs5t">affiliate links</span></li>
+              </ol>
+              <figcaption><span class="mono" data-i18n="fig1">Fig. 1</span> — <span data-i18n="fig1c">From a video to a cart.</span></figcaption>
+            </figure>
+          </div>
+          <p class="case-links mono">
+            <a href="https://visishop.ai" target="_blank" rel="noopener"><span data-i18n="visit">Visit the site</span> ↗</a>
+            <a href="https://visishop.ai/v1/docs" target="_blank" rel="noopener"><span data-i18n="apiDocs">API documentation</span> ↗</a>
+          </p>
+        </article>
+
+        <!-- Maregie -->
+        <article class="case" aria-labelledby="c-maregie">
+          <header class="case-head">
+            <span class="case-num" aria-hidden="true">ii.</span>
+            <h3 id="c-maregie">Maregie.ai</h3>
+            <p class="case-meta mono">
+              <span><span>2025</span> — <span data-i18n="today">today</span></span>
+              <span>JD Solutions</span>
+              <a href="https://maregie.ai" target="_blank" rel="noopener">maregie.ai ↗</a>
             </p>
-            <a class="contact-mail" href="mailto:adrien.t.meyer@gmail.com?subject=Hello%20Adrien">adrien.t.meyer@gmail.com</a>
-            <div class="cta-row">
-              <a class="btn" href="https://www.linkedin.com/in/adrien-meyer-developer" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn
-              </a>
-              <a class="btn" href="https://github.com/Reyemneirda" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
-              </a>
-              <a class="btn" href="cv.pdf" download="Adrien-Meyer-CV.pdf">
-                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                <span data-i18n="cvLong">Download resume</span>
-              </a>
+          </header>
+          <p class="standfirst" data-i18n="mrgStand">AI phone agents that call, qualify and book meetings, around the clock.</p>
+
+          <div class="case-body">
+            <div class="case-text">
+              <h4 class="label" data-i18n="context">Context</h4>
+              <p class="dropcap" data-i18n="mrgContext">
+                Calling every lead back, qualifying them and booking a meeting is repetitive work that rarely happens
+                fast enough. Maregie.ai hands it to AI voice agents that call, listen, answer and book appointments
+                around the clock, on inbound and outbound lines alike.
+              </p>
+              <h4 class="label" data-i18n="built">What I built</h4>
+              <ul class="built" role="list">
+                <li data-i18n="mh1">The Next.js + NestJS monorepo, designed from scratch: campaigns, contacts, calendars, teams, credits, and Stripe &amp; PayPal subscriptions.</li>
+                <li data-i18n="mh2">A real-time calling engine on Asterisk (ARI) and SIP/Telnyx: streaming speech-to-text (Deepgram, Google), dialogue with OpenAI, ElevenLabs voices, and hand-off to a human.</li>
+                <li data-i18n="mh3">A HubSpot app, a public API and an embeddable widget; live call dashboards over Socket.io; GitLab + Docker CI/CD.</li>
+              </ul>
+              <p class="stack"><span class="label">Stack</span> Next.js, NestJS, Prisma, PostgreSQL, Asterisk, SIP, WebRTC, OpenAI, Deepgram, ElevenLabs, Socket.io, Stripe.</p>
             </div>
-            <p class="contact-note" data-i18n="contactNote">Based in Israel · remote-friendly, Europe &amp; Israel time zones</p>
+
+            <figure class="fig">
+              <ol class="steps" role="list">
+                <li><span class="step-n mono">1</span><span class="step-name" data-i18n="ms1">Phone call</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">SIP, Telnyx</span></li>
+                <li><span class="step-n mono">2</span><span class="step-name" data-i18n="ms2">Speech-to-text</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">Deepgram</span></li>
+                <li><span class="step-n mono">3</span><span class="step-name" data-i18n="ms3">Dialogue</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">OpenAI</span></li>
+                <li><span class="step-n mono">4</span><span class="step-name" data-i18n="ms4">Voice</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">ElevenLabs</span></li>
+                <li><span class="step-n mono">5</span><span class="step-name" data-i18n="ms5">Lead &amp; meeting</span><span class="leader" aria-hidden="true"></span><span class="step-tech mono">CRM</span></li>
+              </ol>
+              <figcaption><span class="mono" data-i18n="fig2">Fig. 2</span> — <span data-i18n="fig2c">Anatomy of a call.</span></figcaption>
+            </figure>
           </div>
-        </div>
+          <p class="case-links mono">
+            <a href="https://maregie.ai" target="_blank" rel="noopener"><span data-i18n="visit">Visit the site</span> ↗</a>
+          </p>
+        </article>
+
+        <!-- Other work -->
+        <h3 class="subhead" data-i18n="otherTitle">Other work</h3>
+        <ul class="index" role="list">
+          <li>
+            <span class="index-year mono">2025</span>
+            <div class="index-main">
+              <h4>SuperParallax <span class="index-tag mono" data-i18n="oss">open source</span></h4>
+              <p data-i18n="spDesc">A lightweight JavaScript library for multi-layer parallax effects that react to scroll and mouse, inspired by classic 2D video games.</p>
+            </div>
+            <p class="index-links mono">
+              <a href="https://github.com/Reyemneirda/super-parallax" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://adrienmeyer.com/super-parallax/demo.html" target="_blank" rel="noopener"><span data-i18n="demo2d">2D demo</span> ↗</a>
+              <a href="https://adrienmeyer.com/super-parallax/demo-3d.html" target="_blank" rel="noopener"><span data-i18n="demo3d">3D demo</span> ↗</a>
+            </p>
+          </li>
+          <li>
+            <span class="index-year mono">2025</span>
+            <div class="index-main">
+              <h4>Au Bureau</h4>
+              <p data-i18n="abDesc">A headless Shopify storefront in Next.js for a restaurant chain, tuned for speed, structured data and SEO.</p>
+            </div>
+            <p class="index-links mono">
+              <a href="https://aubureau-demo.vercel.app/" target="_blank" rel="noopener"><span data-i18n="demo">Demo</span> ↗</a>
+            </p>
+          </li>
+          <li>
+            <span class="index-year mono">2025</span>
+            <div class="index-main">
+              <h4>Pharmacie Régionale</h4>
+              <p data-i18n="phDesc">A website for a pharmacy, built for local SEO, with a secure contact form and a link to the on-call pharmacy finder.</p>
+            </div>
+            <p class="index-links mono">
+              <a href="https://www.pharmacieregionale.fr/" target="_blank" rel="noopener"><span data-i18n="site">Site</span> ↗</a>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ 02 Experience ============ -->
+      <section class="section container" id="experience" aria-labelledby="exp-title">
+        <header class="section-head">
+          <span class="section-num mono">02</span>
+          <h2 id="exp-title" data-i18n="expTitle">Experience</h2>
+          <p class="section-note" data-i18n="expNote">Nine years, from Rails freelancing to AI voice agents.</p>
+        </header>
+
+        <ol class="jobs" role="list">
+          <li>
+            <span class="job-date mono"><span>2025</span> — <span data-i18n="today">today</span></span>
+            <div class="job-who"><h3>JD Solutions</h3><p class="job-role" data-i18n="roleSenior">Senior full-stack developer</p></div>
+            <p class="job-what" data-i18n="jd">Built Maregie.ai end to end: a Next.js/NestJS monorepo, AI voice agents on a real-time telephony stack, and GitLab + Docker CI/CD to multiple environments.</p>
+          </li>
+          <li>
+            <span class="job-date mono">2022 — 2024</span>
+            <div class="job-who"><h3>Mozzaik365</h3><p class="job-role" data-i18n="roleSenior">Senior full-stack developer</p></div>
+            <p class="job-what" data-i18n="mz">Built 10+ SharePoint web parts (React, TypeScript, Node.js, C#) and an internal generative-AI content tool; made Azure deployments 30% faster and halved support resolution time.</p>
+          </li>
+          <li>
+            <span class="job-date mono">2020 — 2022</span>
+            <div class="job-who"><h3>Blastram</h3><p class="job-role" data-i18n="roleSenior">Senior full-stack developer</p></div>
+            <p class="job-what" data-i18n="bl">Automated billing and payments (+30% conversion) and built real-time interaction features for live streams (+45% engagement).</p>
+          </li>
+          <li>
+            <span class="job-date mono">2019 — 2020</span>
+            <div class="job-who"><h3>IronClic</h3><p class="job-role" data-i18n="roleCto">Developer, then CTO</p></div>
+            <p class="job-what" data-i18n="ic">Promoted to CTO within six months; led the team's move to agile and built a drag-and-drop microsite editor.</p>
+          </li>
+          <li>
+            <span class="job-date mono">2017 — 2019</span>
+            <div class="job-who"><h3 data-i18n="freelance">Freelance</h3><p class="job-role" data-i18n="roleFreelance">Full-stack &amp; iOS developer</p></div>
+            <p class="job-what" data-i18n="fl">E-commerce for a flower chain (Rails + React, Tranzila payments), a geolocated deals aggregator, and an ARKit augmented-reality iOS app.</p>
+          </li>
+        </ol>
+
+        <h3 class="subhead" data-i18n="eduTitle">Education</h3>
+        <ul class="edu" role="list">
+          <li><span class="mono">2017</span><strong>Developers Institute, Tel Aviv</strong><span data-i18n="eduDI">Full-stack web development &amp; cloud (AWS, Azure)</span></li>
+          <li><span class="mono">2014 — 2017</span><strong data-i18n="eduIAFName">Israeli Air Force</strong><span data-i18n="eduIAF">Data &amp; financial analyst</span></li>
+          <li><span class="mono">2009 — 2012</span><strong data-i18n="eduRUName">Reichman University</strong><span data-i18n="eduRU">BBA, finance track</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ 03 Toolbox ============ -->
+      <section class="section container" id="toolbox" aria-labelledby="tools-title">
+        <header class="section-head">
+          <span class="section-num mono">03</span>
+          <h2 id="tools-title" data-i18n="toolsTitle">Toolbox</h2>
+          <p class="section-note" data-i18n="toolsNote">What I reach for, layer by layer.</p>
+        </header>
+
+        <dl class="tools">
+          <div><dt class="label" data-i18n="tAI">AI &amp; LLMs</dt><dd data-i18n="tAIv">OpenAI API, embeddings and pgvector, re-ranking, voice agents with Deepgram and ElevenLabs, prompt engineering.</dd></div>
+          <div><dt class="label">Front-end</dt><dd data-i18n="tFrontv">React, Next.js, TypeScript, Vite, Tailwind, Zustand; accessibility and SEO.</dd></div>
+          <div><dt class="label">Back-end</dt><dd data-i18n="tBackv">NestJS, Node.js, Ruby on Rails, C#; REST and OpenAPI, WebSockets, BullMQ.</dd></div>
+          <div><dt class="label" data-i18n="tData">Data</dt><dd>PostgreSQL, Prisma, Redis, MongoDB, MySQL.</dd></div>
+          <div><dt class="label" data-i18n="tTel">Telephony &amp; real-time</dt><dd>Asterisk &amp; ARI, SIP, Telnyx, WebRTC, Socket.io.</dd></div>
+          <div><dt class="label">Cloud &amp; DevOps</dt><dd>Docker, GitLab CI, GitHub Actions, PM2, AWS, Azure, Firebase, Vercel, Cloudflare.</dd></div>
+          <div><dt class="label">Mobile</dt><dd>Swift &amp; iOS, ARKit, Capacitor.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ============ 04 Contact ============ -->
+      <section class="section container contact" id="contact" aria-labelledby="contact-title">
+        <header class="section-head">
+          <span class="section-num mono">04</span>
+          <h2 id="contact-title" data-i18n="navContact">Contact</h2>
+        </header>
+        <p class="contact-big" data-i18n-html="contactTitle">Let's talk about <em>your</em> project.</p>
+        <p class="contact-sub" data-i18n="contactSub">
+          A freelance mission, a full-time role or just an idea to explore: send me a few lines and I'll get back to you
+          quickly.
+        </p>
+        <a class="contact-mail" href="mailto:adrien.t.meyer@gmail.com?subject=Hello%20Adrien">adrien.t.meyer@gmail.com</a>
+        <p class="contact-links mono">
+          <a href="https://www.linkedin.com/in/adrien-meyer-developer" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/Reyemneirda" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="cv.pdf" download="Adrien-Meyer-CV.pdf"><span data-i18n="cv">Resume (PDF)</span> ↓</a>
+        </p>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <span>© <span id="year">2026</span> Adrien Meyer</span>
-        <span data-i18n="footer">Handcrafted in HTML &amp; CSS, no framework.</span>
-      </div>
+    <footer class="colophon container mono">
+      <p>© <span id="year">2026</span> Adrien Meyer</p>
+      <p data-i18n="colophon">Set in Instrument Serif, Newsreader and IBM Plex Mono. HTML &amp; CSS written by hand.</p>
     </footer>
   </body>
 </html>
