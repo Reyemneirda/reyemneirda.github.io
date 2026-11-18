@@ -1,944 +1,490 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" dir="ltr">
   <head>
-    <link rel="canonical" href="https://adrienmeyer.com/" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Adrien Meyer — Senior Full‑Stack Developer</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply a stored theme override before first paint (no flash).
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+
+    <title>Adrien Meyer — Senior Full-Stack Engineer · AI products</title>
     <meta
       name="description"
-      content="Portfolio of Adrien Meyer — Senior Full‑Stack Developer. Recent projects, skills, and contact."
+      content="Adrien Meyer, senior full-stack engineer (TypeScript, Next.js, NestJS, Ruby on Rails). I design and ship AI-powered SaaS: AI voice agents (Maregie.ai) and video-to-commerce (VisiShop)."
     />
-    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://adrienmeyer.com/" />
+    <meta name="author" content="Adrien Meyer" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090c12" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-    <!-- Fonts -->
+    <!-- Social cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adrienmeyer.com/" />
+    <meta property="og:title" content="Adrien Meyer — Senior Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="I design and ship AI-powered SaaS end to end: AI voice agents, video-to-commerce pipelines, real-time platforms."
+    />
+    <meta property="og:image" content="https://adrienmeyer.com/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="he_IL" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Adrien Meyer",
+        "url": "https://adrienmeyer.com/",
+        "jobTitle": "Senior Full-Stack Engineer",
+        "image": "https://adrienmeyer.com/assets/og.png",
+        "sameAs": [
+          "https://github.com/Reyemneirda",
+          "https://www.linkedin.com/in/adrien-meyer-developer"
+        ],
+        "knowsLanguage": ["fr", "en", "he"],
+        "knowsAbout": [
+          "TypeScript", "React", "Next.js", "NestJS", "Node.js", "Ruby on Rails",
+          "PostgreSQL", "AI voice agents", "Large language models", "Vector search"
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-
-    <!-- Tailwind Play CDN (no build needed) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
-            colors: {
-              brand: {
-                50: "#ecfeff",
-                100: "#cffafe",
-                200: "#a5f3fc",
-                300: "#67e8f9",
-                400: "#22d3ee",
-                500: "#06b6d4",
-                600: "#0891b2",
-                700: "#0e7490",
-                800: "#155e75",
-                900: "#164e63",
-              },
-            },
-            boxShadow: { glow: "0 10px 40px -10px rgba(6,182,212,.35)" },
-            keyframes: {
-              float: {
-                "0%, 100%": { transform: "translateY(0)" },
-                "50%": { transform: "translateY(-6px)" },
-              },
-            },
-            animation: { float: "float 5s ease-in-out infinite" },
-          },
-        },
-        darkMode: "class",
-      };
-    </script>
-
-    <style>
-      .bg-grid {
-        background-image: radial-gradient(
-          rgba(14, 116, 144, 0.25) 1px,
-          transparent 1px
-        );
-        background-size: 16px 16px;
-        background-position: -1px -1px;
-      }
-      .glass {
-        backdrop-filter: blur(10px);
-      }
-    </style>
-
-    <style>
-      html[dir="rtl"] .animate-float {
-        transform-origin: center;
-      }
-      html[dir="rtl"] .flex {
-        flex-direction: row-reverse;
-      }
-    </style>
-    <style>
-      /* Card Preview Styles */
-      .preview-container {
-        position: fixed;
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(90vw, 500px);
-        max-height: 400px;
-        z-index: 50;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        pointer-events: none;
-      }
-
-      .preview-container.show {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      @media (min-width: 1024px) {
-        .preview-container {
-          left: auto;
-          right: 2rem;
-          transform: none;
-          width: 350px;
-        }
-      }
-    </style>
-    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
   </head>
 
-  <body
-    class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100"
-  >
-    <!-- Theme + Lang -->
-    <script>
-      const i18n = {
-        en: {
-          metaTitle: "Adrien Meyer — Senior Full‑Stack Developer",
-          metaDesc:
-            "Portfolio of Adrien Meyer — Senior Full‑Stack Developer. Recent projects, skills, and contact.",
-          name: "Adrien Meyer",
-          navProjects: "Projects",
-          navSkills: "Skills",
-          navCV: "Resume",
-          badge: "Available for missions & full-time",
-          heroTitle1: "Senior ",
-          heroTitle2: "Full‑Stack Developer",
-          heroSubtitle:
-            "I help teams design and ship fast, scalable web apps end‑to‑end (Next.js, NestJS, TypeScript, Ruby on Rails, CI/CD).",
-          ctaProjects: "See my work",
-          ctaContact: "Contact me",
-          statYears: "Years of experience",
-          statStacks: "Delivered stacks",
-          statCloud: "Cloud & DevOps",
-          stackHeader: "Stack",
-          stackSub: "React · TypeScript · Node.js",
-          card1Title: "Au Bureau — Demo",
-          card1Desc:
-            "Modern landing page (Next.js) for a restaurant brand with animations and performance focus.",
-          card2Title: "Pharmacie Régionale",
-          card2Desc:
-            "Local SEO‑ready business website with secure contact and fast SSR.",
-          card3Title: "Petition Couvre Feu",
-          card3Desc: "Website for a petition connected to a google form.",
-          card4Title: "SuperParallax — Open Source",
-          card4Desc:
-            "Lightweight JavaScript library for creating complex multi-layer parallax effects inspired by classic 2D video games.",
-          addMore: "Add more cards by duplicating one 🎯",
-          projectsTitle: "Recent projects",
-          projectsSubtitle: "Selection of shipped work and demos.",
-          skillsTitle: "Key skills",
-          skillsFront: "Front‑end",
-          skillsFrontList1: "React, Next.js, TypeScript, Tailwind, UI/UX",
-          skillsFrontList2: "Performance, SEO, accessibility",
-          skillsBack: "Back‑end & Data",
-          skillsBackList1: "Ruby on Rails, NestJS, Node.js, C#",
-          skillsBackList2: "PostgreSQL, MySQL, MongoDB, Prisma",
-          skillsCloud: "Cloud & DevOps",
-          skillsCloudList1: "AWS, Azure, Firebase",
-          skillsCloudList2: "GitLab CI, GitHub Actions, SharePoint",
-          viewGithub: "View GitHub",
-          skillsOther: "Design Systems, Project Management",
-          inviteTitle: "Your Project?",
-          inviteDesc:
-            "Have an exciting project in mind? Let's discuss how I can help bring your vision to life with modern, scalable solutions.",
-          contactMe: "Contact Me",
-          open: "Open",
-        },
-        fr: {
-          metaTitle: "Adrien Meyer — Développeur Full‑Stack Senior",
-          metaDesc:
-            "Portfolio d'Adrien Meyer — Développeur Full‑Stack Senior. Projets récents, compétences et contact.",
-          name: "Adrien Meyer",
-          navProjects: "Projets",
-          navSkills: "Compétences",
-          navCV: "CV",
-          badge: "Disponible pour missions & CDI",
-          heroTitle1: "Développeur ",
-          heroTitle2: "Full‑Stack Senior",
-          heroSubtitle:
-            "J'aide les équipes à concevoir et livrer des applications web rapides et scalables (Next.js, NestJS, TypeScript, Ruby on Rails, CI/CD).",
-          ctaProjects: "Voir mes projets",
-          ctaContact: "Me contacter",
-          statYears: "Années d'expérience",
-          statStacks: "Stacks livrées",
-          statCloud: "Cloud & DevOps",
-          stackHeader: "Stack",
-          stackSub: "React · TypeScript · Node.js",
-          card1Title: "Au Bureau — Démo",
-          card1Desc:
-            "Landing page moderne (Next.js) pour une chaîne de restaurants, animations et performances.",
-          card2Title: "Pharmacie Régionale",
-          card2Desc:
-            "Site vitrine optimisé SEO local avec contact sécurisé et SSR rapide.",
-          card3Title: "Petition Couvre Feu",
-          card3Desc:
-            "Site web pour une pétition connectée à un formulaire Google.",
-          card4Title: "SuperParallax — Open Source",
-          card4Desc:
-            "Bibliothèque JavaScript légère pour créer des effets de parallaxe multi-couches complexes inspirés des jeux vidéo 2D classiques.",
-          addMore: "Ajoute d'autres projets en dupliquant une carte 🎯",
-          projectsTitle: "Projets récents",
-          projectsSubtitle: "Sélection de réalisations en production ou démos.",
-          skillsTitle: "Compétences clés",
-          skillsFront: "Front‑end",
-          skillsFrontList1: "React, Next.js, TypeScript, Tailwind, UI/UX",
-          skillsFrontList2: "Performance, SEO, accessibilité",
-          skillsBack: "Back‑end & Données",
-          skillsBackList1: "Ruby on Rails, NestJS, Node.js, C#",
-          skillsBackList2: "PostgreSQL, MySQL, MongoDB, Prisma",
-          skillsCloud: "Cloud & DevOps",
-          skillsCloudList1: "AWS, Azure, Firebase",
-          skillsCloudList2: "GitLab CI, GitHub Actions, SharePoint",
-          viewGithub: "Voir GitHub",
-          skillsOther: "Design Systems, Gestion de Projet",
-          inviteTitle: "Votre Projet ?",
-          inviteDesc:
-            "Vous avez un projet passionnant en tête ? Discutons ensemble de la façon dont je peux vous aider à donner vie à votre vision avec des solutions modernes et évolutives.",
-          contactMe: "Me Contacter",
-          open: "Ouvrir",
-        },
-        he: {
-          metaTitle: "אדריאן מאייר — מפתח Full-Stack בכיר",
-          metaDesc:
-            "תיק עבודות של אדריאן מאייר — מפתח Full-Stack בכיר. פרויקטים אחרונים, כישורים ויצירת קשר.",
-          name: "אדריאן מאייר",
-          navProjects: "פרויקטים",
-          navSkills: "כישורים",
-          navCV: "קורות חיים",
-          badge: "זמין למשרות ופרויקטים",
-          heroTitle1: "מפתח ",
-          heroTitle2: "Full-Stack בכיר",
-          heroSubtitle:
-            "אני עוזר לצוותים לעצב ולפתח אפליקציות אינטרנט מהירות וניתנות להרחבה (Next.js, NestJS, TypeScript, Ruby on Rails, CI/CD).",
-          ctaProjects: "ראה את העבודות שלי",
-          ctaContact: "צור קשר",
-          statYears: "שנות ניסיון",
-          statStacks: "טכנולוגיות שפיתחתי",
-          statCloud: "ענן ו-DevOps",
-          stackHeader: "סטאק טכנולוגי",
-          stackSub: "React · TypeScript · Node.js",
-          card1Title: "Au Bureau — דמו",
-          card1Desc:
-            "דף נחיתה מודרני (Next.js) לרשת מסעדות עם אנימציות ופוקוס על ביצועים.",
-          card2Title: "בית מרקחת אזורי",
-          card2Desc:
-            "אתר עסקי מותאם SEO מקומי עם יצירת קשר מאובטחת ו-SSR מהיר.",
-          card3Title: "עצומת עוצר לילה",
-          card3Desc: "אתר לעצומה המחובר לטופס Google.",
-          card4Title: "SuperParallax — קוד פתוח",
-          card4Desc:
-            "ספריית JavaScript קלה ליצירת אפקטי פרספקטיבה מורכבים מרובי שכבות בהשראת משחקי וידאו 2D קלאסיים.",
-          addMore: "הוסף עוד כרטיסים על ידי שכפול 🎯",
-          projectsTitle: "פרויקטים אחרונים",
-          projectsSubtitle: "מבחר עבודות בייצור ודמו.",
-          skillsTitle: "כישורים מרכזיים",
-          skillsFront: "Front-end",
-          skillsFrontList1: "React, Next.js, TypeScript, Tailwind, UI/UX",
-          skillsFrontList2: "ביצועים, SEO, נגישות",
-          skillsBack: "Back-end ונתונים",
-          skillsBackList1: "Ruby on Rails, NestJS, Node.js, C#",
-          skillsBackList2: "PostgreSQL, MySQL, MongoDB, Prisma",
-          skillsCloud: "ענן ו-DevOps",
-          skillsCloudList1: "AWS, Azure, Firebase",
-          skillsCloudList2: "GitLab CI, GitHub Actions, SharePoint",
-          skillsOther: "מערכות עיצוב, ניהול פרויקטים",
-          viewGithub: "ראה ב-GitHub",
-          inviteTitle: "הפרויקט שלכם?",
-          inviteDesc:
-            "יש לכם פרויקט מרתק? בואו נדבר על איך אני יכול לעזור לכם להגשים את החזון שלכם לחיים עם פתרונות מודרניים ומתקדמים.",
-          contactMe: "צרו קשר",
-          open: "פתח",
-        },
-      };
+  <body>
+    <!-- Icon sprite (paths from Lucide, ISC license) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5a2 2 0 0 0-1.44-1.44l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z" /><path d="M20 3v4M22 5h-4M4 17v2M5 18H3" /></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18M9 21V9" /></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" /><rect width="20" height="8" x="2" y="14" rx="2" /><path d="M6 6h.01M6 18h.01" /></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+      <symbol id="i-mobile" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></symbol>
+    </svg>
 
-      function applyTheme() {
-        const saved = localStorage.getItem("theme");
-        if (saved === "light") {
-          document.documentElement.classList.remove("dark");
-        } else {
-          document.documentElement.classList.add("dark");
-        }
-      }
-      applyTheme();
-      function toggleTheme() {
-        const isDark = document.documentElement.classList.toggle("dark");
-        localStorage.setItem("theme", isDark ? "dark" : "light");
-      }
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-      function setLang(lang) {
-        const dict = i18n[lang] || i18n.en;
-        localStorage.setItem("lang", lang);
-        document.documentElement.setAttribute("lang", lang);
-
-        // Handle RTL for Hebrew
-        if (lang === "he") {
-          document.documentElement.setAttribute("dir", "rtl");
-          document.documentElement.classList.add("rtl");
-        } else {
-          document.documentElement.setAttribute("dir", "ltr");
-          document.documentElement.classList.remove("rtl");
-        }
-
-        document.title = dict.metaTitle;
-        const meta = document.querySelector('meta[name="description"]');
-        if (meta) meta.setAttribute("content", dict.metaDesc);
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (!key) return;
-          const text = dict[key];
-          if (text) el.textContent = text;
-        });
-        const cvBtn = document.getElementById("cv-btn-label");
-        if (cvBtn) cvBtn.textContent = dict.navCV;
-        const ghLink = document.getElementById("gh-link-label");
-        if (ghLink) ghLink.textContent = dict.viewGithub;
-        const openBtns = document.querySelectorAll("[data-i18n-open]");
-        openBtns.forEach((el) => (el.textContent = dict.open));
-        if (window.lucide && window.lucide.createIcons)
-          window.lucide.createIcons();
-      }
-      document.addEventListener("DOMContentLoaded", () => {
-        const savedLang =
-          localStorage.getItem("lang") ||
-          (navigator.language?.startsWith("fr")
-            ? "fr"
-            : navigator.language?.startsWith("he")
-            ? "he"
-            : "en");
-        const sel = document.getElementById("lang-select");
-        if (sel) sel.value = savedLang;
-        setLang(savedLang);
-      });
-    </script>
-
-    <!-- Header / Nav -->
-    <header class="relative">
-      <div
-        class="absolute inset-0 bg-gradient-to-b from-brand-100/40 to-transparent dark:from-brand-900/20 pointer-events-none"
-      ></div>
-      <nav
-        class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between"
-      >
-        <a href="#" class="group inline-flex items-center gap-2">
-          <div
-            class="h-9 w-9 rounded-2xl bg-brand-500 text-white grid place-items-center shadow-glow animate-float"
-          >
-            AM
-          </div>
-          <span class="font-semibold tracking-tight" data-i18n="name"
-            >Adrien Meyer</span
-          >
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Adrien Meyer">
+          <span class="brand-mark" aria-hidden="true">AM</span>
+          <span class="brand-name" data-i18n="name">Adrien Meyer</span>
         </a>
-        <div class="flex items-center gap-2">
-          <a
-            href="#projects"
-            class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-white/70 dark:bg-slate-800/70 glass ring-1 ring-slate-200/60 dark:ring-white/10 hover:shadow-md hover:-translate-y-0.5 transition"
-            data-i18n="navProjects"
-            >Projects</a
-          >
-          <a
-            href="#skills"
-            class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-white/70 dark:bg-slate-800/70 glass ring-1 ring-slate-200/60 dark:ring-white/10 hover:shadow-md hover:-translate-y-0.5 transition"
-            data-i18n="navSkills"
-            >Skills</a
-          >
 
-          <a
-            href="cv.pdf"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition"
-            download
-          >
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span id="cv-btn-label" data-i18n="navCV">Resume</span>
-          </a>
+        <nav class="nav-links" aria-label="Primary" data-i18n-attr="aria-label:navLabel">
+          <a href="#work" data-i18n="navWork">Work</a>
+          <a href="#experience" data-i18n="navExperience">Experience</a>
+          <a href="#skills" data-i18n="navSkills">Skills</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
 
-          <select
-            id="lang-select"
-            class="ml-1 inline-flex items-center justify-center rounded-xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/70 dark:bg-slate-800/70 glass hover:shadow-md transition px-3 py-2 text-sm"
-            aria-label="Language"
-            onchange="setLang(this.value)"
-          >
-            <option value="en">EN</option>
-            <option value="fr">FR</option>
-            <option value="he">עב</option>
-          </select>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+            <button type="button" data-lang="he" lang="he" aria-pressed="false">עב</button>
+          </div>
 
-          <button
-            onclick="toggleTheme()"
-            class="ml-1 inline-flex items-center justify-center w-10 h-10 rounded-xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/70 dark:bg-slate-800/70 glass hover:shadow-md transition"
-            aria-label="Toggle theme"
-          >
-            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
-            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <button type="button" class="icon-btn theme-toggle" id="theme-toggle">
+            <span class="is-light">
+              <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>
+              <span class="sr-only" data-i18n="toDark">Switch to dark theme</span>
+            </span>
+            <span class="is-dark">
+              <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+              <span class="sr-only" data-i18n="toLight">Switch to light theme</span>
+            </span>
           </button>
+
+          <a class="btn btn-primary btn-sm" href="cv.pdf" download="Adrien-Meyer-CV.pdf" aria-label="Download my resume (PDF)" data-i18n-attr="aria-label:cvSr">
+            <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+            <span class="cv-label" data-i18n="cv">Resume</span>
+          </a>
         </div>
-      </nav>
+      </div>
     </header>
 
-    <!-- Hero -->
-    <section class="relative overflow-hidden">
-      <div
-        class="absolute inset-0 bg-grid opacity-[.25] dark:opacity-[.2]"
-      ></div>
-      <div class="relative mx-auto max-w-6xl px-4 pt-8 pb-16 sm:pt-14 sm:pb-24">
-        <div class="grid lg:grid-cols-2 gap-8 items-center">
+    <main id="main">
+      <!-- ============ Hero ============ -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
           <div>
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium ring-1 ring-brand-500/20 bg-brand-500/10 text-brand-700 dark:text-brand-300 mb-4"
-            >
-              <span
-                class="inline-block h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse"
-              ></span>
-              <span data-i18n="badge">Available for missions & full-time</span>
-            </div>
-            <h1
-              class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"
-            >
-              <span data-i18n="heroTitle1">Senior </span
-              ><span class="text-brand-600" data-i18n="heroTitle2"
-                >Full‑Stack Developer</span
-              >
+            <p class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="badge">Open to freelance missions &amp; full-time roles</span></p>
+            <p class="eyebrow"><span data-i18n="eyebrowName">Adrien Meyer</span> — <span data-i18n="eyebrowRole">Senior Full-Stack Engineer</span></p>
+            <h1>
+              <span data-i18n="h1a">I design and ship</span>
+              <span class="hl" data-i18n="h1b">AI-powered SaaS</span><span data-i18n="h1c">, end to end.</span>
             </h1>
-            <p
-              class="mt-4 text-slate-600 dark:text-slate-300 max-w-prose"
-              data-i18n="heroSubtitle"
-            >
-              I help teams design and ship fast, scalable web apps end‑to‑end
-              (Next.js, NestJS, TypeScript, Ruby on Rails, CI/CD).
+            <p class="lead" data-i18n="lead">
+              From real-time AI voice agents to video-to-commerce pipelines: architecture, back-end, front-end and
+              production. 9+ years with TypeScript, React/Next.js, NestJS and Ruby on Rails.
             </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#projects"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition"
-              >
-                <i data-lucide="rocket" class="w-5 h-5"></i>
-                <span data-i18n="ctaProjects">See my work</span>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#work">
+                <span data-i18n="ctaWork">See my work</span>
+                <svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg>
               </a>
-              <a
-                href="mailto:adrien.t.meyer@gmail.com"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/70 dark:bg-slate-800/70 glass hover:shadow-md transition"
-              >
-                <i data-lucide="mail" class="w-5 h-5"></i>
-                <span data-i18n="ctaContact">Contact me</span>
+              <a class="btn" href="#contact">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                <span data-i18n="ctaContact">Get in touch</span>
               </a>
             </div>
-
-            <dl class="mt-8 grid grid-cols-3 gap-4 text-center">
-              <div
-                class="rounded-2xl p-4 bg-white/70 dark:bg-slate-800/70 glass ring-1 ring-slate-200/60 dark:ring-white/10"
-              >
-                <dt class="text-xs text-slate-500" data-i18n="statYears">
-                  Years of experience
-                </dt>
-                <dd class="text-2xl font-bold">7+</dd>
-              </div>
-              <div
-                class="rounded-2xl p-4 bg-white/70 dark:bg-slate-800/70 glass ring-1 ring-slate-200/60 dark:ring-white/10"
-              >
-                <dt class="text-xs text-slate-500" data-i18n="statStacks">
-                  Delivered stacks
-                </dt>
-                <dd class="text-2xl font-bold">Next.js · NestJS</dd>
-              </div>
-              <div
-                class="rounded-2xl p-4 bg-white/70 dark:bg-slate-800/70 glass ring-1 ring-slate-200/60 dark:ring-white/10"
-              >
-                <dt class="text-xs text-slate-500" data-i18n="statCloud">
-                  Cloud & DevOps
-                </dt>
-                <dd class="text-2xl font-bold">Swift · C#</dd>
-              </div>
+            <dl class="stats">
+              <div><dt data-i18n="statYears">years of experience</dt><dd><span dir="ltr">9+</span></dd></div>
+              <div><dt data-i18n="statProducts">AI SaaS products in production</dt><dd>2</dd></div>
+              <div><dt data-i18n="statLangs">working languages: FR · EN · HE</dt><dd>3</dd></div>
             </dl>
           </div>
 
-          <div class="relative">
-            <div
-              class="absolute -inset-4 -z-10 blur-2xl bg-gradient-to-tr from-brand-300/30 to-transparent rounded-3xl"
-            ></div>
-            <div
-              class="rounded-3xl border border-slate-200/70 dark:border-white/10 shadow-xl overflow-hidden bg-white/80 dark:bg-slate-900/60 glass"
-            >
-              <div
-                class="p-6 border-b border-slate-200/60 dark:border-white/10 flex items-center justify-between"
-              >
-                <div class="font-semibold" data-i18n="stackHeader">Stack</div>
-                <div class="text-xs text-slate-500" data-i18n="stackSub">
-                  React · TypeScript · Node.js
+          <figure class="terminal reveal" dir="ltr" lang="en" aria-label="Summary in a terminal" data-i18n-attr="aria-label:termLabel">
+            <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><b>~/adrien</b></div>
+            <div class="terminal-body">
+              <p><span class="p">$</span> whoami</p>
+              <p>adrien meyer <span class="c">— senior full-stack engineer</span></p>
+              <p>&nbsp;</p>
+              <p><span class="p">$</span> now <span class="k">--building</span></p>
+              <p><span class="g">▸</span> <a href="https://visishop.ai" target="_blank" rel="noopener">visishop.ai</a>   <span class="c">videos → shoppable carts</span></p>
+              <p><span class="g">▸</span> <a href="https://maregie.ai" target="_blank" rel="noopener">maregie.ai</a>    <span class="c">AI phone agents, 24/7</span></p>
+              <p>&nbsp;</p>
+              <p><span class="p">$</span> stack <span class="k">--top</span></p>
+              <p><span class="s">TypeScript</span> · <span class="s">NestJS</span> · <span class="s">Next.js</span></p>
+              <p><span class="s">PostgreSQL</span> · <span class="s">Redis</span> · <span class="s">OpenAI</span></p>
+              <p>&nbsp;</p>
+              <p><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ Work ============ -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker" data-i18n="workKicker">Featured work</span>
+              <h2 class="section-title" id="work-title" data-i18n="workTitle">What I'm building now</h2>
+              <p class="section-sub" data-i18n="workSub">Two AI products live in production, which I architect and develop day to day.</p>
+            </div>
+            <a class="text-link" href="https://github.com/Reyemneirda" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              <span data-i18n="viewGithub">View GitHub</span>
+            </a>
+          </div>
+
+          <div class="featured">
+            <!-- VisiShop -->
+            <article class="feature feature--warm reveal" aria-labelledby="p-visishop">
+              <div>
+                <p class="feature-meta">
+                  <span class="chip-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="live">Live</span></span>
+                  <span><span data-i18n="visiDate">2025 — today</span> · <span data-i18n="visiRole">Lead developer</span></span>
+                </p>
+                <h3 id="p-visishop">VisiShop</h3>
+                <p class="feature-tagline" data-i18n="visiTagline">Turns creator videos into shoppable carts.</p>
+                <p class="feature-desc" data-i18n="visiDesc">
+                  An influencer pastes a video; VisiShop transcribes it, detects every product mentioned or shown,
+                  matches each one against affiliate catalogs and publishes a cart that earns commissions.
+                </p>
+                <ol class="flow" role="list" aria-label="Pipeline" data-i18n-attr="aria-label:pipeline">
+                  <li><span data-i18n="vf1">Video</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span data-i18n="vf2">Transcription</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span data-i18n="vf3">AI detection</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span>SmartMatch</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span data-i18n="vf5">Shoppable cart</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                </ol>
+                <div class="feature-actions">
+                  <a class="btn btn-primary btn-sm" href="https://visishop.ai" target="_blank" rel="noopener">
+                    <span data-i18n="visit">Visit site</span>
+                    <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </a>
+                  <a class="btn btn-sm" href="https://visishop.ai/v1/docs" target="_blank" rel="noopener">
+                    <span data-i18n="apiDocs">API docs</span>
+                  </a>
                 </div>
               </div>
-              <ul class="p-6 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-                <li class="inline-flex items-center gap-2">
-                  <i data-lucide="code-2" class="w-4 h-4"></i>React / Next.js
-                </li>
-                <li class="inline-flex items-center gap-2">
-                  <i data-lucide="server" class="w-4 h-4"></i>NestJS / Node
-                </li>
-                <li class="inline-flex items-center gap-2">
-                  <i data-lucide="database" class="w-4 h-4"></i>PostgreSQL /
-                  Mongo
-                </li>
-                <li class="inline-flex items-center gap-2">
-                  <i data-lucide="cloud" class="w-4 h-4"></i>AWS / Azure /
-                  Firebase
-                </li>
-                <li class="inline-flex items-center gap-2">
-                  <i data-lucide="smartphone" class="w-4 h-4"></i>Swift iOS /
-                  ARKit
-                </li>
-                <li class="inline-flex items-center gap-2">
-                  <i data-lucide="sparkles" class="w-4 h-4"></i>AI Agents
-                </li>
+              <div>
+                <ul class="highlights" role="list">
+                  <li data-i18n="vh1">SmartMatch pipeline: pgvector embedding search, keyword cascade and GPT re-ranking across 200,000+ catalog products.</li>
+                  <li data-i18n="vh2">Asynchronous video pipeline on BullMQ queues: ingestion, Deepgram transcription, OpenAI product extraction and per-analysis cost tracking.</li>
+                  <li data-i18n="vh3">Public developer API with a typed TypeScript SDK and OpenAPI docs, plus Stripe billing.</li>
+                </ul>
+                <ul class="tags" role="list" aria-label="Stack">
+                  <li>NestJS</li><li>Prisma</li><li>PostgreSQL + pgvector</li><li>Redis</li><li>BullMQ</li>
+                  <li>OpenAI</li><li>Deepgram</li><li>React</li><li>Vite</li><li>Turborepo</li><li>Bun</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Maregie -->
+            <article class="feature feature--violet reveal" aria-labelledby="p-maregie">
+              <div>
+                <p class="feature-meta">
+                  <span class="chip-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="live">Live</span></span>
+                  <span><span data-i18n="mrgDate">2025 — today</span> · JD Solutions</span>
+                </p>
+                <h3 id="p-maregie">Maregie.ai</h3>
+                <p class="feature-tagline" data-i18n="mrgTagline">AI phone agents that call, qualify leads and book meetings, 24/7.</p>
+                <p class="feature-desc" data-i18n="mrgDesc">
+                  A multi-tenant CRM where companies configure AI voice agents for inbound and outbound campaigns,
+                  follow every call live, and get transcripts, leads and appointments pushed straight into their pipeline.
+                </p>
+                <ol class="flow" role="list" aria-label="Pipeline" data-i18n-attr="aria-label:pipeline">
+                  <li><span data-i18n="mf1">Phone call</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span data-i18n="mf2">Speech-to-text</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span>LLM</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span data-i18n="mf4">Synthetic voice</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                  <li><span data-i18n="mf5">Lead &amp; meeting in CRM</span><svg class="icon icon-flip" aria-hidden="true"><use href="#i-chevron" /></svg></li>
+                </ol>
+                <div class="feature-actions">
+                  <a class="btn btn-primary btn-sm" href="https://maregie.ai" target="_blank" rel="noopener">
+                    <span data-i18n="visit">Visit site</span>
+                    <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </a>
+                </div>
+              </div>
+              <div>
+                <ul class="highlights" role="list">
+                  <li data-i18n="mh1">Architected the Next.js + NestJS monorepo from scratch: campaigns, contacts, calendars, teams, credits, Stripe &amp; PayPal subscriptions.</li>
+                  <li data-i18n="mh2">Real-time calling engine on Asterisk (ARI) and SIP/Telnyx: streaming speech-to-text (Deepgram, Google), OpenAI dialogue, ElevenLabs voices and hand-off to a human.</li>
+                  <li data-i18n="mh3">HubSpot app, public API and embeddable widget; live call dashboards over Socket.io; GitLab + Docker CI/CD.</li>
+                </ul>
+                <ul class="tags" role="list" aria-label="Stack">
+                  <li>Next.js</li><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Asterisk</li><li>SIP</li>
+                  <li>WebRTC</li><li>OpenAI</li><li>Deepgram</li><li>ElevenLabs</li><li>Socket.io</li><li>Stripe</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead" data-i18n="moreTitle">More projects</h3>
+          <div class="cards">
+            <article class="card reveal">
+              <div class="card-top">
+                <h4>SuperParallax</h4>
+                <span class="pill" data-i18n="oss">Open source</span>
+              </div>
+              <p data-i18n="spDesc">Lightweight JavaScript library for multi-layer parallax effects that react to scroll and mouse, inspired by classic 2D video games.</p>
+              <ul class="tags" role="list"><li>JavaScript</li><li>Three.js</li><li>MIT</li></ul>
+              <div class="card-actions">
+                <a class="btn btn-sm" href="https://github.com/Reyemneirda/super-parallax" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
+                </a>
+                <a class="btn btn-sm" href="https://adrienmeyer.com/super-parallax/demo.html" target="_blank" rel="noopener" data-i18n="demo2d">2D demo</a>
+                <a class="btn btn-sm" href="https://adrienmeyer.com/super-parallax/demo-3d.html" target="_blank" rel="noopener" data-i18n="demo3d">3D demo</a>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><h4 data-i18n="abTitle">Au Bureau — storefront</h4></div>
+              <p data-i18n="abDesc">Headless Shopify storefront in Next.js for a restaurant chain, tuned for speed, structured data and SEO.</p>
+              <ul class="tags" role="list"><li>Next.js</li><li>Shopify</li><li>Tailwind</li><li>Vercel</li></ul>
+              <div class="card-actions">
+                <a class="btn btn-sm" href="https://aubureau-demo.vercel.app/" target="_blank" rel="noopener">
+                  <span data-i18n="demo">Demo</span>
+                  <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><h4 data-i18n="phTitle">Pharmacie Régionale</h4></div>
+              <p data-i18n="phDesc">Business website for a pharmacy, optimised for local SEO, with a secure contact form and on-call pharmacy finder.</p>
+              <ul class="tags" role="list"><li>React</li><li>Vite</li><li>Tailwind</li></ul>
+              <div class="card-actions">
+                <a class="btn btn-sm" href="https://www.pharmacieregionale.fr/" target="_blank" rel="noopener">
+                  <span data-i18n="visit">Visit site</span>
+                  <svg class="icon icon-flip" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Experience ============ -->
+      <section class="section section-alt" id="experience" aria-labelledby="exp-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker" data-i18n="expKicker">Experience</span>
+              <h2 class="section-title" id="exp-title" data-i18n="expTitle">Nine years of shipping products</h2>
+            </div>
+          </div>
+
+          <ol class="timeline" role="list">
+            <li class="job is-current reveal">
+              <span class="job-date"><span>2025</span> — <span data-i18n="today">today</span></span>
+              <div>
+                <h3>JD Solutions</h3>
+                <p class="role" data-i18n="roleSenior">Senior Full-Stack Developer</p>
+                <p data-i18n="jd">Built Maregie.ai end to end: a Next.js/NestJS monorepo, AI voice agents on a real-time telephony stack, and GitLab + Docker CI/CD to multiple environments.</p>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="job-date">2022 — 2024</span>
+              <div>
+                <h3>Mozzaik365</h3>
+                <p class="role" data-i18n="roleSenior">Senior Full-Stack Developer</p>
+                <p data-i18n="mz">Built 10+ SharePoint web parts (React, TypeScript, Node.js, C#) and an internal generative-AI content tool; made Azure deployments 30% faster and halved support resolution time.</p>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="job-date">2020 — 2022</span>
+              <div>
+                <h3>Blastram</h3>
+                <p class="role" data-i18n="roleSenior">Senior Full-Stack Developer</p>
+                <p data-i18n="bl">Automated billing and payments (+30% conversion) and built real-time interaction features for live streams (+45% engagement).</p>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="job-date">2019 — 2020</span>
+              <div>
+                <h3>IronClic</h3>
+                <p class="role" data-i18n="roleCto">Developer, then CTO</p>
+                <p data-i18n="ic">Promoted to CTO within six months; led the team's move to agile and built a drag-and-drop microsite editor.</p>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="job-date">2017 — 2019</span>
+              <div>
+                <h3 data-i18n="freelance">Freelance</h3>
+                <p class="role" data-i18n="roleFreelance">Full-stack &amp; iOS developer</p>
+                <p data-i18n="fl">E-commerce for a flower chain (Rails + React, Tranzila payments), a geolocated deals aggregator, and an ARKit augmented-reality iOS app.</p>
+              </div>
+            </li>
+          </ol>
+
+          <ul class="education" role="list">
+            <li><strong>Developers Institute, Tel Aviv</strong><span data-i18n="eduDI">Full-stack web development &amp; cloud (AWS, Azure) · 2017</span></li>
+            <li><strong data-i18n="eduRUName">Reichmann University</strong><span data-i18n="eduRU">BBA, Finance track · 2009 — 2012</span></li>
+            <li><strong data-i18n="eduIAFName">Israeli Air Force</strong><span data-i18n="eduIAF">Data &amp; financial analyst · 2014 — 2017</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Skills ============ -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker" data-i18n="skillsKicker">Skills</span>
+              <h2 class="section-title" id="skills-title" data-i18n="skillsTitle">My toolbox</h2>
+            </div>
+          </div>
+
+          <div class="skills">
+            <div class="skill-group skill-group--ai reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg><span data-i18n="skAI">AI &amp; LLM</span></h3>
+              <ul class="tags" role="list">
+                <li>OpenAI API</li><li data-i18n="skVoice">Voice agents</li><li>Embeddings</li><li>pgvector</li>
+                <li>Re-ranking</li><li>Deepgram</li><li>ElevenLabs</li><li>Prompt engineering</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-layout" /></svg><span>Front-end</span></h3>
+              <ul class="tags" role="list">
+                <li>React</li><li>Next.js</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Zustand</li>
+                <li data-i18n="skA11y">Accessibility</li><li>SEO</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-server" /></svg><span>Back-end</span></h3>
+              <ul class="tags" role="list">
+                <li>NestJS</li><li>Node.js</li><li>Ruby on Rails</li><li>C#</li><li>REST / OpenAPI</li>
+                <li>WebSockets</li><li>BullMQ</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-db" /></svg><span data-i18n="skData">Data</span></h3>
+              <ul class="tags" role="list">
+                <li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>MongoDB</li><li>MySQL</li><li>SQLite</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg><span data-i18n="skTel">Telephony &amp; real-time</span></h3>
+              <ul class="tags" role="list">
+                <li>Asterisk / ARI</li><li>SIP</li><li>Telnyx</li><li>WebRTC</li><li>Socket.io</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-cloud" /></svg><span>Cloud &amp; DevOps</span></h3>
+              <ul class="tags" role="list">
+                <li>Docker</li><li>GitLab CI</li><li>GitHub Actions</li><li>PM2</li><li>AWS</li><li>Azure</li>
+                <li>Firebase</li><li>Vercel</li><li>Cloudflare</li>
+              </ul>
+            </div>
+            <div class="skill-group reveal">
+              <h3><svg class="icon" aria-hidden="true"><use href="#i-mobile" /></svg><span>Mobile</span></h3>
+              <ul class="tags" role="list">
+                <li>Swift / iOS</li><li>ARKit</li><li>Capacitor</li>
               </ul>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- Preview Container -->
-    <div id="preview-container" class="preview-container">
-      <div
-        class="rounded-2xl overflow-hidden bg-white/90 dark:bg-slate-900/90 glass ring-1 ring-slate-200/60 dark:ring-white/10 shadow-2xl"
-      >
-        <div
-          class="p-3 border-b border-slate-200/60 dark:border-white/10 flex items-center justify-between"
-        >
-          <div class="flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500"></div>
-          </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">
-            Live Preview
-          </div>
-        </div>
-        <div class="h-80">
-          <iframe
-            id="preview-iframe"
-            class="w-full h-full"
-            frameborder="0"
-          ></iframe>
-        </div>
-      </div>
-    </div>
-    <!-- Projects -->
-    <section id="projects" class="py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <h2
-              class="text-2xl sm:text-3xl font-extrabold tracking-tight"
-              data-i18n="projectsTitle"
-            >
-              Recent projects
-            </h2>
-            <p
-              class="mt-1 text-slate-600 dark:text-slate-300"
-              data-i18n="projectsSubtitle"
-            >
-              Selection of shipped work and demos.
+      </section>
+
+      <!-- ============ Contact ============ -->
+      <section class="section" id="contact" aria-labelledby="contact-title" style="padding-block-start: 0">
+        <div class="container">
+          <div class="contact reveal">
+            <span class="kicker" data-i18n="contactKicker">Contact</span>
+            <h2 class="section-title" id="contact-title" data-i18n="contactTitle">Let's build something.</h2>
+            <p class="section-sub" data-i18n="contactSub">
+              Freelance mission, full-time role or just an idea to explore: send me a few lines about your project and
+              I'll get back to you quickly.
             </p>
+            <a class="contact-mail" href="mailto:adrien.t.meyer@gmail.com?subject=Hello%20Adrien">adrien.t.meyer@gmail.com</a>
+            <div class="cta-row">
+              <a class="btn" href="https://www.linkedin.com/in/adrien-meyer-developer" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn
+              </a>
+              <a class="btn" href="https://github.com/Reyemneirda" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
+              </a>
+              <a class="btn" href="cv.pdf" download="Adrien-Meyer-CV.pdf">
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                <span data-i18n="cvLong">Download resume</span>
+              </a>
+            </div>
+            <p class="contact-note" data-i18n="contactNote">Based in Israel · remote-friendly, Europe &amp; Israel time zones</p>
           </div>
-          <a
-            href="https://github.com/reyemneirda"
-            target="_blank"
-            class="hidden sm:inline-flex items-center gap-2 text-brand-700 dark:text-brand-300 hover:underline"
-          >
-            <i data-lucide="github" class="w-5 h-5"></i>
-            <span id="gh-link-label" data-i18n="viewGithub">View GitHub</span>
-          </a>
         </div>
+      </section>
+    </main>
 
-        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Card 1 -->
-          <article
-            class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/80 dark:bg-slate-900/60 glass hover:shadow-xl transition"
-            data-preview-card="aubureau"
-          >
-            <div class="p-5">
-              <h3 class="font-semibold text-lg" data-i18n="card1Title">
-                Au Bureau — Demo
-              </h3>
-              <p
-                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
-                data-i18n="card1Desc"
-              >
-                Modern landing page (Next.js) for a restaurant brand with
-                animations and performance focus.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Next.js</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Tailwind</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Vercel</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Shopify</span
-                >
-              </div>
-              <div class="mt-5 flex items-center gap-3">
-                <a
-                  href="https://aubureau-demo.vercel.app/"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition"
-                  ><i data-lucide="external-link" class="w-4 h-4"></i>
-                  <span data-i18n-open>Open</span></a
-                >
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article
-            class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/80 dark:bg-slate-900/60 glass hover:shadow-xl transition"
-            data-preview-card="pharmacie"
-            data-preview-url="https://www.pharmacieregionale.fr/"
-          >
-            <div class="p-5">
-              <h3 class="font-semibold text-lg" data-i18n="card2Title">
-                Pharmacie Régionale
-              </h3>
-              <p
-                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
-                data-i18n="card2Desc"
-              >
-                Local SEO‑ready business website with secure contact and fast
-                SSR.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Vite</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Tailwind</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >SSR</span
-                >
-              </div>
-              <div class="mt-5 flex items-center gap-3">
-                <a
-                  href="https://www.pharmacieregionale.fr/"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition"
-                  ><i data-lucide="external-link" class="w-4 h-4"></i>
-                  <span data-i18n-open>Open</span></a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/80 dark:bg-slate-900/60 glass hover:shadow-xl transition"
-            data-preview-card="petition"
-            data-preview-url="https://petition-couvre-feu.fr/"
-          >
-            <div class="p-5">
-              <h3 class="font-semibold text-lg" data-i18n="card3Title">
-                Petition Couvre Feu
-              </h3>
-              <p
-                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
-                data-i18n="card3Desc"
-              >
-                Website for a petition connected to a google form.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Static</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Tailwind</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Cloudflare</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Google Forms</span
-                >
-              </div>
-              <div class="mt-5 flex items-center gap-3">
-                <a
-                  href="https://petition-couvre-feu.fr/"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition"
-                  ><i data-lucide="external-link" class="w-4 h-4"></i>
-                  <span data-i18n-open>Open</span></a
-                >
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4 - SuperParallax -->
-          <article
-            class="group relative overflow-hidden rounded-2xl ring-1 ring-slate-200/60 dark:ring-white/10 bg-white/80 dark:bg-slate-900/60 glass hover:shadow-xl transition"
-            data-preview-card="superparallax"
-          >
-            <div class="p-5">
-              <div class="flex items-center gap-2 mb-2">
-                <h3 class="font-semibold text-lg" data-i18n="card4Title">
-                  SuperParallax — Open Source
-                </h3>
-                <span
-                  class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                >
-                  <i data-lucide="github" class="w-3 h-3"></i>
-                  Open Source
-                </span>
-              </div>
-              <p
-                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
-                data-i18n="card4Desc"
-              >
-                Lightweight JavaScript library for creating complex multi-layer
-                parallax effects inspired by classic 2D video games.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >JavaScript</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >WebGL</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >Three.js</span
-                >
-                <span
-                  class="px-2 py-1 rounded-full ring-1 ring-slate-200/60 dark:ring-white/10"
-                  >MIT License</span
-                >
-              </div>
-              <div class="mt-5 flex items-center gap-3">
-                <a
-                  href="https://github.com/Reyemneirda/super-parallax"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-700 text-white hover:bg-slate-800 transition"
-                >
-                  <i data-lucide="github" class="w-4 h-4"></i>
-                  GitHub
-                </a>
-                <a
-                  href="https://adrienmeyer.com/super-parallax/demo.html"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition"
-                >
-                  <i data-lucide="external-link" class="w-4 h-4"></i>
-                  <span data-i18n-open>Demo 2D</span>
-                </a>
-                <a
-                  href="https://adrienmeyer.com/super-parallax/demo-3d.html"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl ring-1 ring-brand-500/30 bg-brand-50 text-brand-700 dark:bg-brand-900/20 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900/30 transition"
-                >
-                  <i data-lucide="box" class="w-4 h-4"></i>
-                  <span data-i18n-open>Demo 3D</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Invitation Card -->
-          <article
-            class="group relative overflow-hidden rounded-2xl ring-1 ring-dashed ring-brand-300/50 dark:ring-brand-500/30 bg-gradient-to-br from-brand-50/80 to-white/80 dark:from-brand-900/20 dark:to-slate-900/60 glass hover:shadow-xl transition-all duration-300 hover:ring-brand-500/60 hover:scale-105"
-            data-preview-card="invite"
-          >
-            <div class="p-5">
-              <div
-                class="mb-3 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400"
-              >
-                <i data-lucide="rocket" class="w-6 h-6"></i>
-              </div>
-              <h3
-                class="font-semibold text-lg text-brand-900 dark:text-brand-100"
-                data-i18n="inviteTitle"
-              >
-                Your Project?
-              </h3>
-              <p
-                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
-                data-i18n="inviteDesc"
-              >
-                Have an exciting project in mind? Let's discuss how I can help
-                bring your vision to life with modern, scalable solutions.
-              </p>
-              <div class="mt-5 flex items-center gap-3">
-                <a
-                  href="mailto:adrien.t.meyer@gmail.com?subject=New Project Inquiry"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-glow transition transform hover:scale-105"
-                  ><i data-lucide="mail" class="w-4 h-4"></i>
-                  <span data-i18n="contactMe">Contact Me</span></a
-                >
-              </div>
-            </div>
-            <div
-              class="absolute top-2 right-2 opacity-30 group-hover:opacity-60 transition-opacity"
-            >
-              <i data-lucide="sparkles" class="w-5 h-5 text-brand-600"></i>
-            </div>
-          </article>
-        </div>
+    <footer class="site-footer">
+      <div class="container">
+        <span>© <span id="year">2026</span> Adrien Meyer</span>
+        <span data-i18n="footer">Handcrafted in HTML &amp; CSS, no framework.</span>
       </div>
-    </section>
-
-    <!-- Skills -->
-    <section
-      id="skills"
-      class="py-16 sm:py-24 bg-gradient-to-b from-transparent to-brand-50/60 dark:to-slate-900/40"
-    >
-      <div class="mx-auto max-w-6xl px-4">
-        <h2
-          class="text-2xl sm:text-3xl font-extrabold tracking-tight"
-          data-i18n="skillsTitle"
-        >
-          Key skills
-        </h2>
-        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            class="rounded-2xl p-6 bg-white/80 dark:bg-slate-900/60 glass ring-1 ring-slate-200/60 dark:ring-white/10"
-          >
-            <h3 class="font-semibold" data-i18n="skillsFront">Front‑end</h3>
-            <ul
-              class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm"
-            >
-              <li data-i18n="skillsFrontList1">
-                React, Next.js, TypeScript, Tailwind, UI/UX
-              </li>
-              <li data-i18n="skillsFrontList2">
-                Performance, SEO, accessibility
-              </li>
-            </ul>
-          </div>
-          <div
-            class="rounded-2xl p-6 bg-white/80 dark:bg-slate-900/60 glass ring-1 ring-slate-200/60 dark:ring-white/10"
-          >
-            <h3 class="font-semibold" data-i18n="skillsBack">
-              Back‑end & Data
-            </h3>
-            <ul
-              class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm"
-            >
-              <li data-i18n="skillsBackList1">
-                Ruby on Rails, NestJS, Node.js, C#
-              </li>
-              <li data-i18n="skillsBackList2">
-                PostgreSQL, MySQL, MongoDB, Prisma
-              </li>
-            </ul>
-          </div>
-          <div
-            class="rounded-2xl p-6 bg-white/80 dark:bg-slate-900/60 glass ring-1 ring-slate-200/60 dark:ring-white/10"
-          >
-            <h3 class="font-semibold" data-i18n="skillsCloud">
-              Cloud & DevOps
-            </h3>
-            <ul
-              class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm"
-            >
-              <li data-i18n="skillsCloudList1">AWS, Azure, Firebase</li>
-              <li data-i18n="skillsCloudList2">
-                GitLab CI, GitHub Actions, SharePoint
-              </li>
-              <li
-                data-i18n="skillsOther"
-                class="text-slate-500 dark:text-slate-400 text-xs"
-              >
-                Design Systems, Project Management
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        if (window.lucide && window.lucide.createIcons)
-          window.lucide.createIcons();
-
-        // Initialize card preview functionality
-        const previewContainer = document.getElementById("preview-container");
-        const previewIframe = document.getElementById("preview-iframe");
-        const cards = document.querySelectorAll("[data-preview-card]");
-        let previewTimeout;
-
-        cards.forEach((card) => {
-          const previewUrl = card.getAttribute("data-preview-url");
-
-          if (previewUrl) {
-            card.addEventListener("mouseenter", () => {
-              clearTimeout(previewTimeout);
-              previewTimeout = setTimeout(() => {
-                if (previewIframe && previewContainer) {
-                  // Position preview relative to card on mobile/tablet
-                  const cardRect = card.getBoundingClientRect();
-                  if (window.innerWidth < 1024) {
-                    const topPos = Math.max(cardRect.top - 50, 20);
-                    previewContainer.style.top = topPos + "px";
-                  } else {
-                    // Desktop: center vertically
-                    previewContainer.style.top = "50%";
-                    previewContainer.style.transform = "translateY(-50%)";
-                  }
-
-                  previewIframe.src = previewUrl;
-                  previewContainer.classList.add("show");
-                }
-              }, 500);
-            });
-
-            card.addEventListener("mouseleave", () => {
-              clearTimeout(previewTimeout);
-              previewTimeout = setTimeout(() => {
-                if (previewContainer) {
-                  previewContainer.classList.remove("show");
-                  setTimeout(() => {
-                    if (previewIframe) previewIframe.src = "";
-                  }, 300);
-                }
-              }, 200);
-            });
-          }
-        });
-      });
-    </script>
+    </footer>
   </body>
 </html>
