@@ -6,7 +6,7 @@ description: >-
   Give me a video URL and I'll give you a shopping cart. Sounds simple enough.
   Here's what it actually takes to find the right products across a catalog of
   200,000+ items, and where AI fits into the equation.
-published: false
+published: true
 ---
 Someone watches a 20-minute YouTube video about a skincare routine.
 
