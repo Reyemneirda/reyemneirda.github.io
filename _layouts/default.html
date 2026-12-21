@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-static-meta>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+
+    {%- assign page_title = page.title | default: site.description -%}
+    {%- assign page_desc = page.description | default: site.description -%}
+    <title>{{ page_title | escape }} — Adrien Meyer</title>
+    <meta name="description" content="{{ page_desc | strip_html | strip_newlines | escape }}" />
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
+    <meta name="author" content="Adrien Meyer" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161512" />
+    <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}" />
+
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta property="og:title" content="{{ page_title | escape }}" />
+    <meta property="og:description" content="{{ page_desc | strip_html | strip_newlines | escape }}" />
+    <meta property="og:image" content="{{ page.image | default: '/assets/og.png' | absolute_url }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% feed_meta %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    />
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}" />
+    <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  </head>
+
+  <body class="blog">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="masthead container">
+      <div class="strip mono">
+        <p class="strip-left"><span data-i18n="stripRole">Senior full-stack engineer</span> — <span data-i18n="stripPlace">Israel, remote</span></p>
+        <div class="strip-right">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+            <button type="button" data-lang="he" lang="he" aria-pressed="false">עב</button>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="is-light" data-i18n="toDark">Night mode</span>
+            <span class="is-dark" data-i18n="toLight">Day mode</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="nameplate"><a href="{{ '/' | relative_url }}" data-i18n="name">Adrien Meyer</a></p>
+
+      <nav class="nav mono" aria-label="Primary" data-i18n-attr="aria-label:navLabel">
+        <ul role="list">
+          <li><a href="{{ '/#work' | relative_url }}"><span class="n">01</span> <span data-i18n="navWork">Work</span></a></li>
+          <li><a href="{{ '/#experience' | relative_url }}"><span class="n">02</span> <span data-i18n="navExperience">Experience</span></a></li>
+          <li><a href="{{ '/#toolbox' | relative_url }}"><span class="n">03</span> <span data-i18n="navToolbox">Toolbox</span></a></li>
+          <li><a href="{{ '/#contact' | relative_url }}"><span class="n">04</span> <span data-i18n="navContact">Contact</span></a></li>
+          <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}><span class="n">05</span> <span data-i18n="navBlog">Blog</span></a></li>
+        </ul>
+        <a class="nav-cv" href="{{ '/cv.pdf' | relative_url }}" download="Adrien-Meyer-CV.pdf"><span data-i18n="cv">Resume (PDF)</span> ↓</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      {{ content }}
+    </main>
+
+    <footer class="colophon container mono">
+      <p>© <span id="year">2026</span> Adrien Meyer</p>
+      <p><a href="{{ '/blog/feed.xml' | relative_url }}" data-i18n="blogFeed">RSS feed</a></p>
+    </footer>
+  </body>
+</html>

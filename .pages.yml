@@ -1,0 +1,53 @@
+# Pages CMS (https://app.pagescms.org): editing UI for the blog.
+media:
+  input: assets/blog
+  output: /assets/blog
+  rename: safe
+  categories: [image]
+
+content:
+  - name: posts
+    label: Articles
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, lang, published]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: lang
+        label: Langue
+        type: select
+        default: fr
+        options:
+          values: [fr, en, he]
+      - name: description
+        label: Chapô (résumé affiché dans la liste)
+        type: text
+      - name: image
+        label: Image de partage (1200×630)
+        type: image
+      - name: published
+        label: Publié
+        description: Décoché = brouillon, invisible sur le site.
+        type: boolean
+        default: true
+      - name: body
+        label: Contenu
+        type: rich-text
+        options:
+          format: markdown

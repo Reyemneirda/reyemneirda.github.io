@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="section container post" lang="{{ page.lang }}" dir="{% if page.lang == 'he' %}rtl{% else %}ltr{% endif %}">
+  <header class="post-head">
+    <p class="post-meta mono">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+    </p>
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.description %}
+    <p class="standfirst">{{ page.description | escape }}</p>
+    {%- endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+
+<p class="container post-back mono"><a href="{{ '/blog/' | relative_url }}">← <span data-i18n="blogBack">All posts</span></a></p>

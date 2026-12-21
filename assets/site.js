@@ -110,6 +110,12 @@ const I18N = {
     contactSub:
       "Mission freelance, CDI ou simple idée à creuser : écrivez-moi quelques lignes, je vous réponds rapidement.",
     colophon: "Composé en Instrument Serif, Newsreader et IBM Plex Mono. HTML & CSS écrits à la main.",
+    navBlog: "Blog",
+    blogTitle: "Carnet",
+    blogNote: "Notes sur ce que je construis et ce que j'apprends en chemin.",
+    blogEmpty: "Pas encore d'article. Revenez bientôt.",
+    blogBack: "Tous les articles",
+    blogFeed: "Flux RSS",
   },
 
   he: {
@@ -212,6 +218,12 @@ const I18N = {
     contactTitle: "בואו נדבר על <em>הפרויקט שלכם</em>.",
     contactSub: "פרויקט פרילנס, משרה מלאה או סתם רעיון לבדוק: כתבו לי כמה שורות ואחזור אליכם בהקדם.",
     colophon: "הוקלד ב-Frank Ruhl Libre, ‏Instrument Serif ו-IBM Plex Mono. ‏HTML ו-CSS שנכתבו ביד.",
+    navBlog: "בלוג",
+    blogTitle: "מחברת",
+    blogNote: "רשימות על מה שאני בונה ומה שאני לומד בדרך.",
+    blogEmpty: "עדיין אין פוסטים. חזרו בקרוב.",
+    blogBack: "כל הפוסטים",
+    blogFeed: "פיד RSS",
   },
 };
 
@@ -259,8 +271,11 @@ function setLang(lang) {
   root.lang = lang;
   root.dir = lang === "he" ? "rtl" : "ltr";
 
-  document.title = dict.metaTitle;
-  document.querySelector('meta[name="description"]').content = dict.metaDesc;
+  // Blog pages keep their own title and description in every language.
+  if (!root.hasAttribute("data-static-meta")) {
+    document.title = dict.metaTitle;
+    document.querySelector('meta[name="description"]').content = dict.metaDesc;
+  }
 
   for (const el of textNodes) {
     const value = dict[el.dataset.i18n];

@@ -1,0 +1,30 @@
+---
+layout: default
+title: Blog
+---
+<section class="section container" aria-labelledby="blog-title">
+  <header class="section-head">
+    <span class="section-num mono">05</span>
+    <h1 id="blog-title" data-i18n="blogTitle">Notebook</h1>
+    <p class="section-note" data-i18n="blogNote">Notes on what I build and what I learn along the way.</p>
+  </header>
+
+  {%- if site.posts.size > 0 %}
+  <ul class="index posts" role="list">
+    {%- for post in site.posts %}
+    <li>
+      <time class="index-year mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      <div class="index-main" lang="{{ post.lang }}" dir="{% if post.lang == 'he' %}rtl{% else %}ltr{% endif %}">
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        {%- if post.description %}
+        <p>{{ post.description | escape }}</p>
+        {%- endif %}
+      </div>
+      <p class="index-links mono"><span class="index-tag">{{ post.lang | upcase }}</span></p>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="posts-empty" data-i18n="blogEmpty">No posts yet. Check back soon.</p>
+  {%- endif %}
+</section>

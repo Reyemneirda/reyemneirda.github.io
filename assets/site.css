@@ -860,6 +860,145 @@ figcaption {
   color: var(--faint);
 }
 
+/* ---------- Blog ---------- */
+
+.blog .nameplate {
+  font-size: clamp(2.8rem, 9vw, 6rem);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.section-head h1 {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.posts {
+  margin-block-start: clamp(20px, 3vw, 32px);
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    line-height: 1.1;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 840px) {
+  .blog .section-head {
+    grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 20rem);
+  }
+  .posts li {
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+  }
+}
+
+.posts-empty {
+  margin-block-start: 32px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.post-head,
+.prose {
+  max-inline-size: 72ch;
+}
+
+.post-head {
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--ink);
+
+  h1 {
+    margin-block-start: 10px;
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+}
+
+.post-meta {
+  color: var(--faint);
+}
+
+.prose {
+  margin-block-start: clamp(28px, 4vw, 44px);
+  color: var(--ink-2);
+
+  > * + * {
+    margin-block-start: 1.1em;
+  }
+
+  h2,
+  h3 {
+    margin-block-start: 1.8em;
+    color: var(--ink);
+    font-family: var(--display);
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+  }
+
+  h3 {
+    font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.4em;
+  }
+
+  li + li {
+    margin-block-start: 0.4em;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding-inline-start: 1em;
+    border-inline-start: 2px solid var(--accent);
+    font-style: italic;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 16px 18px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    line-height: 1.5;
+    direction: ltr;
+    text-align: left;
+  }
+
+  hr {
+    border: 0;
+    border-block-start: 1px solid var(--rule);
+  }
+}
+
+.post-back {
+  padding-block-end: clamp(40px, 6vw, 72px);
+}
+
 /* ---------- Print: it is an editorial page after all ---------- */
 
 @media print {
@@ -867,6 +1006,7 @@ figcaption {
   .nav,
   .case-links,
   .index-links,
+  .post-back,
   .skip-link {
     display: none;
   }
