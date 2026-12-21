@@ -67,7 +67,7 @@
           <li><a href="{{ '/#experience' | relative_url }}"><span class="n">02</span> <span data-i18n="navExperience">Experience</span></a></li>
           <li><a href="{{ '/#toolbox' | relative_url }}"><span class="n">03</span> <span data-i18n="navToolbox">Toolbox</span></a></li>
           <li><a href="{{ '/#contact' | relative_url }}"><span class="n">04</span> <span data-i18n="navContact">Contact</span></a></li>
-          <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}><span class="n">05</span> <span data-i18n="navBlog">Blog</span></a></li>
+          <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}><span class="n">05</span> <span data-i18n="navBlog">Blog</span></a></li>
         </ul>
         <a class="nav-cv" href="{{ '/cv.pdf' | relative_url }}" download="Adrien-Meyer-CV.pdf"><span data-i18n="cv">Resume (PDF)</span> ↓</a>
       </nav>

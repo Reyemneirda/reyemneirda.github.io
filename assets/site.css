@@ -906,21 +906,21 @@ figcaption {
   font-style: italic;
 }
 
-.post-head,
-.prose {
-  max-inline-size: 72ch;
-}
-
 .post-head {
   padding-block-start: 14px;
   border-block-start: 1px solid var(--ink);
 
   h1 {
     margin-block-start: 10px;
+    max-inline-size: 22ch;
     font-family: var(--display);
     font-size: clamp(2.6rem, 6vw, 4.4rem);
     line-height: 1.02;
     letter-spacing: -0.015em;
+  }
+
+  .standfirst {
+    max-inline-size: 40ch;
   }
 }
 
@@ -928,7 +928,35 @@ figcaption {
   color: var(--faint);
 }
 
+/* Desktop: same editorial grid as the home page (marker column + text). */
+@media (min-width: 960px) {
+  .post-head {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 32px;
+
+    > * {
+      grid-column: 2;
+    }
+
+    h1 {
+      margin-block-start: 0;
+    }
+  }
+
+  .post-meta {
+    grid-column: 1;
+    grid-row: 1;
+    padding-block-start: 1.6em;
+  }
+
+  .prose {
+    margin-inline-start: calc(7rem + 32px);
+  }
+}
+
 .prose {
+  max-inline-size: 68ch;
   margin-block-start: clamp(28px, 4vw, 44px);
   color: var(--ink-2);
 
