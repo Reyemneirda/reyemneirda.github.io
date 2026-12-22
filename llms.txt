@@ -1,0 +1,21 @@
+# Adrien Meyer — Senior Full-Stack & AI Engineer (Tel Aviv, Israel)
+
+> Senior full-stack engineer with 8 years of experience (Node.js, TypeScript, React, NestJS, PostgreSQL) who builds AI products: real-time LLM voice agents, vector search and background job pipelines. Based in Tel Aviv. Open to full-time Senior Full-Stack / AI Engineer roles in central Israel (hybrid or remote) from January 14, 2027. Speaks French, English and Hebrew.
+
+## Profile
+- [Portfolio](https://adrienmeyer.com/): selected work, experience, toolbox, contact
+- [Resume (PDF)](https://adrienmeyer.com/cv.pdf)
+- [LinkedIn](https://www.linkedin.com/in/adrien-meyer-developer)
+- [GitHub](https://github.com/Reyemneirda)
+- Contact: adrien.t.meyer@gmail.com
+
+## Work
+- Maregie.ai (JD Solutions, 2025 – present): lead developer of a platform whose AI agents make and answer real phone calls, qualify leads and book appointments. Next.js + NestJS + Prisma CRM, real-time engine on Asterisk/SIP with streaming speech-to-text, OpenAI and ElevenLabs voices; ~850 ms median response time on test calls. https://maregie.ai
+- VisiShop (personal AI project, 2026): turns videos into shoppable carts. OpenAI embeddings and pgvector product matching, BullMQ/Redis workers, Stripe, automated tests in GitHub Actions. https://visishop.ai
+- Previously: Senior Full-Stack Engineer at Mozzaik365 (React, TypeScript, Node.js, C#), Full-Stack Engineer at Blastream (live streaming SaaS), Developer then CTO at IronClic, freelance full-stack developer (Rails, React).
+
+## Skills
+Node.js, TypeScript, NestJS, React, Next.js, PostgreSQL, Prisma, Redis, BullMQ, REST/OpenAPI, WebSockets, OpenAI API (incl. Realtime), LLM agents and tool calling, embeddings and pgvector, speech-to-text / text-to-speech, SIP telephony, Stripe, Docker, GitLab CI/CD, GitHub Actions.
+
+## Blog
+- [Blog](https://adrienmeyer.com/blog/)

@@ -1043,3 +1043,56 @@ figcaption {
     break-inside: avoid-page;
   }
 }
+
+/* ---------- Screenshots ---------- */
+
+.shot {
+  margin-block-start: clamp(24px, 3.5vw, 36px);
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--ink);
+    border-block-start: 0;
+  }
+}
+
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+
+  > span:not(.shot-url) {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--faint);
+  }
+}
+
+.shot-url {
+  margin-inline-start: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.index-thumb {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 320px;
+  block-size: auto;
+  border: 1px solid var(--rule);
+}
+
+@media (min-width: 840px) {
+  .index li {
+    grid-template-columns: 4.5rem 160px minmax(0, 1fr) auto;
+  }
+  .index-thumb {
+    margin-block-start: 0.4em;
+  }
+}
