@@ -114,6 +114,7 @@ const I18N = {
     mrgShotAlt: "Page d'accueil de Maregie.ai : des agents téléphoniques IA qui prospectent, qualifient et prennent rendez-vous, 24 h/24",
     mrgShotCap: "Le produit en ligne : maregie.ai.",
     visiShotAlt: "Page d'accueil de VisiShop avec l'écran de validation : un moment de vidéo associé à un produit du catalogue",
+    visiShotSrc: "assets/work/visishop-fr.webp",
     visiShotCap: "Validation des produits dans VisiShop : un moment de vidéo associé à un produit du catalogue.",
     navBlog: "Blog",
     blogTitle: "Carnet",
